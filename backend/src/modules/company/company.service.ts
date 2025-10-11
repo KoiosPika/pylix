@@ -1,0 +1,45 @@
+import argon2 from "argon2";
+import { v4 as uuidv4 } from "uuid";
+import bcrypt from "bcryptjs";
+import Company from "./company.model";
+import { Types } from "mongoose";
+
+export async function createCompanyAndKey(input: { name: string; email: string; password: string; allowedOrigins?: string[] }) {
+  const apiKey = `pylix_${uuidv4().replace(/-/g, "")}`;
+  const apiKeyHash = await argon2.hash(apiKey);
+
+  const passwordHash = await bcrypt.hash(input.password, 12);
+
+  const company = await Company.create({
+    name: input.name,
+    email: input.email.toLowerCase(),
+    passwordHash,
+    apiKeyHash,
+    allowedOrigins: input.allowedOrigins ?? [],
+  });
+
+  return { company, apiKey: apiKey };
+}
+
+export async function findCompanyByApiKey(rawKey: string) {
+  const companies = await Company.find({ status: "active" }).select(["_id", "apiKeyHash", "allowedOrigins", "name"]).lean();
+  for (const c of companies) {
+    const ok = await argon2.verify(c.apiKeyHash, rawKey);
+    if (ok) return c;
+  }
+  return null;
+}
+
+export async function rotateCompanyApiKey(companyId: string) {
+  const rawKey = `pylix_${uuidv4().replace(/-/g, "")}`;
+  const apiKeyHash = await argon2.hash(rawKey);
+
+  const updated = await Company.findByIdAndUpdate(
+    new Types.ObjectId(companyId),
+    { $set: { apiKeyHash } },
+    { new: true }
+  ).lean();
+
+  if (!updated) throw new Error("Company not found");
+  return { apiKey: rawKey };
+}
