@@ -1,0 +1,17 @@
+import { FastifyInstance } from "fastify";
+import { companyRoutes } from "../modules/company/company.routes";
+import { coinRoutes } from "../modules/coin/coin.routes";
+import { apiKeyRoutes } from "../modules/company/apikey.routes";
+import { awardRoutes } from "../modules/transaction/transaction.routes";
+import { solanaRoutes } from "../modules/solana/solana.routes";
+
+export async function registerRoutes(app: FastifyInstance) {
+  app.get("/", async () => ({ name: "Pylix API", version: "1.0.0" }));
+  app.get("/healthz", async () => ({ ok: true }));
+
+  await companyRoutes(app);
+  await apiKeyRoutes(app);
+  await coinRoutes(app);
+  await awardRoutes(app);
+  await solanaRoutes(app);
+}
