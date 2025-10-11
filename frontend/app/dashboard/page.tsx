@@ -1,6 +1,7 @@
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Rubik } from "next/font/google"
 import Sparkline from "@/components/shared/Sparkline";
+import Sidebar from "@/components/shared/Sidebar";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
@@ -33,36 +34,7 @@ const page = () => {
             {/* the list part including dashboard, analytics */}
             <div className="h-147 w-full flex flex-col">
               {/* menu part */}
-              <div className="h-90 w-full flex justify-center items-center flex-col gap-7">
-                {/* dashboard */}
-                <div className="flex flex-row items-center gap-6 w-[250px] bg-gray-300 px-2 py-3 rounded-lg">
-                  <div className="h-12 w-12 rounded-full">
-                    <img src="/dashboard.svg" alt="icon" className="h-full w-full" />
-                  </div>
-                  <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Dashboard</p>
-                </div>
-                {/* analytics */}
-                <div className="flex flex-row items-center gap-6  w-[250px]">
-                  <div className="h-12 w-12 rounded-full">
-                    <img src="/analytics.svg" alt="icon" className="h-full w-full" />
-                  </div>
-                  <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Analytics</p>
-                </div>
-                {/* documentation */}
-                <div className="flex flex-row items-center gap-6  w-[250px]">
-                  <div className="h-12 w-12 rounded-full">
-                    <img src="/documentation.svg" alt="icon" className="h-full w-full" />
-                  </div>
-                  <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Documentation</p>
-                </div>
-                {/* Settings */}
-                <div className="flex flex-row items-center gap-6 w-[250px]">
-                  <div className="h-12 w-12 rounded-full">
-                    <img src="/settings.svg" alt="icon" className="h-full w-full" />
-                  </div>
-                  <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Settings</p>
-                </div>
-              </div>
+              <Sidebar/>
               {/* the part below the menu */}
               <div className="h-57 w-full"></div>
             </div>
@@ -116,7 +88,7 @@ const page = () => {
                     </div>
                   </div>
                   {/*The second Coin */}
-                   <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                       <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
                         <p className="text-[35px] font-bold text-black">$NEXO</p>
@@ -144,7 +116,7 @@ const page = () => {
                     </div>
                   </div>
                   {/*The third coin */}
-                   <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                       <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
                         <p className="text-[35px] font-bold text-black">$PEXA</p>
@@ -172,7 +144,7 @@ const page = () => {
                     </div>
                   </div>
                   {/*The fourth coin */}
-                   <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                       <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
                         <p className="text-[35px] font-bold text-black">$MIRA</p>
@@ -200,7 +172,7 @@ const page = () => {
                     </div>
                   </div>
                   {/*The fifth coin */}
-                   <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                       <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
                         <p className="text-[35px] font-bold text-black">$SOVA</p>
@@ -228,7 +200,7 @@ const page = () => {
                     </div>
                   </div>
                   {/*The sixth coin */}
-                   <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                       <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
                         <p className="text-[35px] font-bold text-black">$LUMO</p>
