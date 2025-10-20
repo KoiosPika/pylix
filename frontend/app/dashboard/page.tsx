@@ -2,6 +2,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Rubik } from "next/font/google"
 import Sparkline from "@/components/shared/Sparkline";
 import Sidebar from "@/components/shared/Sidebar";
+import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
@@ -50,9 +51,7 @@ const page = () => {
               </div>
               {/* the left part where the search bar is */}
               <div className="h-30 w-126 ml-auto flex justify-center items-center flex-row gap-7 px-10">
-                <div className="h-17 w-75 rounded-sm bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] flex justify-center items-center ml-auto">
-                  <p className="text-[27px] font-bold text-white">Create New Coin</p>
-                </div>
+                <CreateCoinDialog />
               </div>
             </div>
             {/* the middle part where all the games are listed horizantely */}

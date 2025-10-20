@@ -1,0 +1,163 @@
+'use client'
+
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
+
+import React, { useState } from 'react'
+import { Input } from "../ui/input"
+import { Rubik } from "next/font/google"
+import Image from "next/image"
+
+const rubikFont = Rubik({
+    subsets: ["latin"],
+    weight: ["400"]
+})
+
+interface MintResponse {
+    mint: string;
+    ata: string;
+    txSigMint: string;
+}
+
+const CreateCoinDialog = () => {
+
+    const [newCoinData, setNewCoinData] = useState({ name: "", symbol: "", supply: "" })
+    const [loading, setLoading] = useState(false)
+    const [copied, setCopied] = useState({ state: false, index: -1 })
+    const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+    // dummy
+    const [data, setData] = useState<MintResponse | null>(null)
+
+    const handleCreateCoin = async () => {
+        const payload = {
+            decimals: 9,
+            recipient: "2NEbW3bX8t6mXgY4nYz8v6v1h3bF8g5h7J9f8g6h5j4k",
+            amount: "1000000000",
+            metadata: {
+                name: newCoinData.name,
+                symbol: newCoinData.symbol,
+                uri: "https://example.com/metadata.json"
+            }
+        }
+
+        try {
+            setLoading(true);
+            const res = await fetch('http://localhost:4000/v1/solana/mints', {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-api-key": "pylix_0e9000f296964e70907e934bcde40c87"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+
+            setLoading(false);
+
+            if (res.ok) {
+                console.log("Coin created successfully:", data);
+                setData({ mint: data.mint, ata: data.ata, txSigMint: data.txSigMint });
+                setStatus("success");
+            } else {
+                console.error("Error creating coin:", data);
+                setStatus("error");
+            }
+
+        } catch (error) {
+            console.error("Error creating coin:", error);
+        }
+    }
+
+    const copyToClipboard = (text: string, index: number) => {
+        navigator.clipboard.writeText(text).then(() => {
+            setCopied({ state: true, index });
+            setTimeout(() => {
+                setCopied({ state: false, index: -1 });
+            }, 2000);
+        });
+    }
+
+    return (
+        <Dialog>
+            <DialogTrigger>
+                <div className="h-17 w-75 rounded-sm bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] flex justify-center items-center ml-auto">
+                    <p className="text-[27px] font-bold text-white">Create New Coin</p>
+                </div>
+            </DialogTrigger>
+            {status === "idle" && <DialogContent className={`w-[500px] h-[450px] ${rubikFont.className}`}>
+                <DialogHeader>
+                    <DialogTitle className="text-[30px]">Create New Coin</DialogTitle>
+                </DialogHeader>
+                <Input
+                    className="h-[60px] w-full text-[25px] placeholder:text-[25px] border-black"
+                    value={newCoinData.name}
+                    onChange={(e) => setNewCoinData({ ...newCoinData, name: e.target.value })}
+                    placeholder="Coin Name" />
+                <div className="flex flex-row items-center w-full gap-3 mb-2">
+                    <p className="text-[25px]">$</p>
+                    <Input
+                        className="h-[60px] w-full text-[25px] placeholder:text-[25px] placeholder:lowercase uppercase border-black"
+                        value={newCoinData.symbol}
+                        onChange={(e) => setNewCoinData({ ...newCoinData, symbol: e.target.value })}
+                        placeholder="Coin Symbol" />
+                </div>
+                <Input
+                    className="h-[60px] w-full text-[25px] placeholder:text-[25px] border-black"
+                    type="number"
+                    value={newCoinData.supply}
+                    onChange={(e) => setNewCoinData({ ...newCoinData, supply: e.target.value })}
+                    placeholder="Initial Supply" />
+                <div>
+                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={handleCreateCoin} disabled={loading}>
+                        {loading ? "Creating..." : "Create"}
+                    </button>
+                </div>
+            </DialogContent>}
+            {status === "success" && data && <DialogContent className={`w-[550px] h-[500px] ${rubikFont.className}`}>
+                <DialogHeader>
+                    <DialogTitle className="text-[30px]">Coin Created Successfully! 🎉</DialogTitle>
+                </DialogHeader>
+                <div className="mt-4 flex flex-col w-[450px] ml-5">
+                    <p className="text-[25px] font-bold mb-1">Coin Mint Address:</p>
+                    <div className="h-[50px] flex flex-row items-center justify-center border-2 border-black mb-7 rounded-md overflow-hidden">
+                        <div className="w-[400px] text-[25px] overflow-hidden text-center m-2">{data.mint}</div>
+                        {copied.index != 0 && <Image src="/clipboard.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" onClick={() => copyToClipboard(data.mint, 0)} />}
+                        {copied.index === 0 && <Image src="/check.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" />}
+                    </div>
+                    <p className="text-[25px] font-bold mb-1">Coin ATA Address:</p>
+                    <div className="h-[50px] flex flex-row items-center justify-center border-2 border-black mb-7 rounded-md overflow-hidden">
+                        <div className="w-[400px] text-[25px] overflow-hidden text-center m-2">{data.ata}</div>
+                        {copied.index != 1 && <Image src="/clipboard.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" onClick={() => copyToClipboard(data.ata, 1)} />}
+                        {copied.index === 1 && <Image src="/check.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" />}
+                    </div>
+                    <p className="text-[25px] font-bold mb-1">Transaction Signature:</p>
+                    <div className="h-[50px] flex flex-row items-center justify-center border-2 border-black mb-7 rounded-md overflow-hidden">
+                        <div className="w-[400px] text-[25px] overflow-hidden text-center m-2">{data.txSigMint}</div>
+                        {copied.index != 2 && <Image src="/clipboard.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" onClick={() => copyToClipboard(data.txSigMint, 2)} />}
+                        {copied.index === 2 && <Image src="/check.svg" alt="Copy Icon" width={50} height={24} className="cursor-pointer bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] p-1" />}
+                    </div>
+                </div>
+            </DialogContent>}
+            {status === "error" && <DialogContent className={`w-[500px] h-[250px] ${rubikFont.className}`}>
+                <DialogHeader>
+                    <DialogTitle className="text-[30px]">Error Creating Coin ❌</DialogTitle>
+                    <DialogDescription className="text-[20px]">We apologize, some unexpected error occurred.</DialogDescription>
+                </DialogHeader>
+                <div>
+                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={() => {setStatus("idle") ; setData(null); setNewCoinData({ name: "", symbol: "", supply: "" })}}>
+                        Try Again
+                    </button>
+                </div>
+            </DialogContent>}
+        </Dialog>
+    )
+}
+
+export default CreateCoinDialog
