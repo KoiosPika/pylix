@@ -2,8 +2,8 @@ import { Rubik } from "next/font/google"
 import Sidebar from "@/components/shared/Sidebar";
 import Doughnut from "@/components/shared/Doughnut"
 import BarChart from "@/components/shared/BarChart";
-import barcharts from "../../barcharts.json"
-import metadata from "../../metadata.json"
+import barcharts from "../../../barcharts.json"
+import metadata from "../../../metadata.json"
 
 const rubikFont = Rubik({
     subsets: ["latin"],

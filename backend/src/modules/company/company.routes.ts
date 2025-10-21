@@ -22,6 +22,8 @@ export async function companyRoutes(app: FastifyInstance) {
       return reply.status(400).send({ error: "Invalid body", details: parsed.error.flatten() });
     }
 
+    console.log("Creating company:", parsed.data.name, parsed.data.email);
+
     const { company, apiKey } = await createCompanyAndKey(parsed.data);
 
     return reply.status(201).send({

@@ -1,21 +1,36 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import { Schema, Document, Model, models, model } from "mongoose";
 
 export interface ICompany extends Document {
-    companyName: string;
-    companyEmail: string;
-    passwordHash: string;
-    companyAvatar: string;
-    createdAt: Date;
+  _id: string;
+  name: string;
+  email: string,
+  passwordHash: string;
+  logo?: string;
+  apiKeyHash: string;
+  allowedOrigins: string[];
+  status: "active" | "suspended";
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-const CompanySchema: Schema = new Schema({
-    companyName: { type: String, required: true, unique: true },
-    companyEmail: { type: String, required: true, unique: true },
-    passwordHash: { type: String, required: true },
-    companyAvatar: { type: String, required: false },
-    createdAt: { type: Date, default: Date.now },
+const CompanySchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true, index: true },
+  passwordHash: { type: String, required: true },
+  logo: { type: String, default: "" },
+  apiKeyHash: { type: String, required: true },
+  allowedOrigins: { type: [String], default: [] },
+
+  status: { type: String, enum: ["active", "suspended"], default: "active" },
+  createdAt: { type: Date, default: () => new Date() },
+  updatedAt: { type: Date, default: () => new Date() },
 });
 
-const Company: Model<ICompany> = mongoose.models.Company || mongoose.model<ICompany>('Company', CompanySchema);
+CompanySchema.pre("save", function (next) {
+  (this as any).updatedAt = new Date();
+  next();
+});
+
+const Company = models.Company as Model<ICompany> || model('Company', CompanySchema);
 
 export default Company;
