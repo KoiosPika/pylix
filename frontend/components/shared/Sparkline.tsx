@@ -46,7 +46,7 @@ export default function Sparkline({initialData}:{initialData:any}) {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {legend: {display: false}, tooltip: {enabled: false}},
-                    scales: {x: {display:false}, y: {display:false}},
+                    scales: {x: {display:true}, y: {display:true}},
                     animation: false,
                 }}
             />
