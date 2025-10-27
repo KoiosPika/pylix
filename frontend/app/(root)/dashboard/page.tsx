@@ -115,7 +115,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-green-700">+5.02%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
@@ -143,7 +143,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-red-600">-3.02%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
@@ -171,7 +171,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-green-700">+10.05%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
@@ -199,7 +199,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-red-600">-1.02%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
@@ -227,7 +227,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-red-600">-8.02%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
@@ -255,7 +255,7 @@ const Page = () => {
                         <p className="text-[20px] font-bold text-green-700">+7.02%</p>
                       </div>
                     </div>
-                    <div className="h-[80px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
+                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
                       <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
                     </div>
                     <div className="h-[100px] w-full flex items-center flex-row">
