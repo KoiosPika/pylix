@@ -10,13 +10,19 @@ export async function createCompanyAndKey(input: { name: string; email: string; 
 
   const passwordHash = await bcrypt.hash(input.password, 12);
 
+  console.log("Starting company creation for:", input.name, input.email);
+  
   const company = await Company.create({
     name: input.name,
     email: input.email.toLowerCase(),
     passwordHash,
     apiKeyHash,
+    logo: "",
+    status: "active",
     allowedOrigins: input.allowedOrigins ?? [],
   });
+
+  console.log("Created company:", company.name, company.email);
 
   return { company, apiKey: apiKey };
 }

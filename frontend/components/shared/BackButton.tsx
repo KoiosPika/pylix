@@ -1,13 +1,22 @@
 'use client'
 
-import React from 'react'
+import React, { use, useEffect } from 'react'
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from 'next-auth/react';
 
     
 
 const BackButton = () => {
     const pathname = usePathname();
+
+    const { data: session, status } = useSession();
+
+    useEffect(() => {
+        if (status === 'unauthenticated') {
+            console.log('User is not authenticated');
+        }
+    },[])
 
     const isActive = (href: string) =>
         pathname === href || pathname.startsWith(href + "/");

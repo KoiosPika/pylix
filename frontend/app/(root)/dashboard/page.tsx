@@ -1,14 +1,58 @@
+'use client'
+
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Rubik } from "next/font/google"
 import Sparkline from "@/components/shared/Sparkline";
 import Sidebar from "@/components/shared/Sidebar";
+import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
+import SessionChecker from "@/components/shared/SessionChecker";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useEffect, useState } from "react";
+import Company, { ICompany } from "@/lib/database/models/company.model";
+import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
   weight: ["400"]
 })
 
-const page = () => {
+const Page = () => {
+
+  const session = useSession();
+  const router = useRouter();
+
+  const [company, setCompany] = useState<ICompany | null>(null);
+  const [email, setEmail] = useState<string>('');
+
+  useEffect(() => {
+    if (session.status === 'unauthenticated') {
+      router.replace('/log-in');
+    }
+  }, [session.status, router]);
+
+  useEffect(() => {
+    if (session.status === 'authenticated') {
+      const sessionEmail = (session.data?.user?.email ?? '') as string;
+      
+      async function fetchCompany() {
+        const company = await getCompanyByEmail(sessionEmail);
+        console.log('Fetched company:', company);
+        setCompany(company);
+      }
+
+      fetchCompany();
+    }
+  }, [session.status, session.data?.user?.email]);
+
+  if (session.status === 'loading') {
+    return (
+      <div className='flex w-full justify-center items-center h-screen'>
+        <p className='text-xl font-semibold'>Loading...</p>
+      </div>
+    );
+  }
+
   return (
     // the laptop screen
     <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
@@ -28,13 +72,14 @@ const page = () => {
             {/* The profile and company name part */}
             <div className="h-118 w-full flex justify-center items-center flex-col gap-4">
               <img src="/company.jpg" alt="icon" className=" h-40 w-40 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
-              <p className={"text-[40px] font-bold text-black"}>Monster Legends</p>
-              <p className="text-[20px] font-normal text-black">Moslegends@gmail.com</p>
+              <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
+              <p className="text-[20px] font-normal text-black">{company?.email}</p>
+              <SessionChecker />
             </div>
             {/* the list part including dashboard, analytics */}
             <div className="h-147 w-full flex flex-col">
               {/* menu part */}
-              <Sidebar/>
+              <Sidebar />
               {/* the part below the menu */}
               <div className="h-57 w-full"></div>
             </div>
@@ -45,14 +90,12 @@ const page = () => {
             <div className="h-55 w-full flex items-center flex-row">
               {/* the left part where the user name is */}
               <div className="h-30 w-150 flex justify-center p-[50px] flex-col">
-                <p className="text-[40px] font-bold text-black">Hello, Monster Legends</p>
-                <p className="text-[17px] font-normal text-black">Today is Monday,20 October 2021</p>
+                <p className="text-[40px] font-bold text-black">Hello, {company?.name}</p>
+                <p className="text-[17px] font-normal text-black">Today is {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
               </div>
               {/* the left part where the search bar is */}
               <div className="h-30 w-126 ml-auto flex justify-center items-center flex-row gap-7 px-10">
-                <div className="h-17 w-75 rounded-sm bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] flex justify-center items-center ml-auto">
-                  <p className="text-[27px] font-bold text-white">Create New Coin</p>
-                </div>
+                <CreateCoinDialog />
               </div>
             </div>
             {/* the middle part where all the games are listed horizantely */}
@@ -455,4 +498,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page

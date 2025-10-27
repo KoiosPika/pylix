@@ -1,60 +1,61 @@
-import mongoose from "mongoose";
-import { Document, Model, Schema } from "mongoose";
+import { Schema, models, model, Document, Model } from "mongoose";
 
 export interface ICoin extends Document {
-    Company: mongoose.Types.ObjectId;
-    name: string;
-    symbol: string;
-    decimals: number;
-    initialSupply: number;
-    maxSupply?: number;
-    mintable: boolean;
-    burnable: boolean;
-    distribution: Record<string, number>;
-    ownerWallet: string;
-    admins: string[];
-    chain: 'ethereum' | 'polygon' | 'bsc' | 'solana';
-    contractAddress?: string;
-    networkId?: number;
-    status: 'draft' | 'deployed' | 'archived';
-    transferable: boolean;
-    taxFee: number;
-    useCases: string[];
-    createdAt: Date;
+  _id: string;
+  companyId: string;
+  name: string;
+  symbol: string;
+  chain: "solana";
+  network: "devnet" | "mainnet-beta";
+  decimals: number;
+  maxSupply: string | null;
+  initialSupply: string;
+  currentSupply: string;
+  mintAddress: string | null;
+  metadataUri: string | null;
+  treasuryPubkey: string | null;
+  authorities: {
+    mint: string | null;
+    freeze: string | null;
+  };
+  status: "draft" | "active" | "locked" | "archived";
+  createdAt: Date;
+  updatedAt: Date;
 }
 
+
 const CoinSchema = new Schema({
-  Company: { type: Schema.Types.ObjectId, ref: 'Company', required: true },
+  companyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
+
   name: { type: String, required: true },
-  symbol: { type: String, required: true, unique: true },
-  decimals: { type: Number, default: 18 },
+  symbol: { type: String, required: true, index: true },
 
-  // Supply & Tokenomics
-  initialSupply: { type: Number, required: true },
-  maxSupply: { type: Number },
-  mintable: { type: Boolean, default: false },
-  burnable: { type: Boolean, default: false },
-  distribution: { type: Object }, // { company: 50, marketing: 30, airdrop: 20 }
+  chain: { type: String, enum: ["solana"], default: "solana" },
+  network: { type: String, enum: ["devnet", "mainnet-beta"], default: "devnet" },
 
-  // Ownership
-  ownerWallet: { type: String, required: true },
-  admins: [{ type: String }],
+  decimals: { type: Number, default: 9, min: 0, max: 18 },
+  maxSupply: { type: String, default: null },
+  initialSupply: { type: String, default: "0" },
+  currentSupply: { type: String, default: "0" },
 
-  // Deployment
-  chain: { type: String, enum: ['ethereum', 'polygon', 'bsc', 'solana'], required: true },
-  contractAddress: { type: String },
-  networkId: { type: Number },
-  status: { type: String, enum: ['draft', 'deployed', 'archived'], default: 'draft' },
+  mintAddress: { type: String, default: null },
+  metadataUri: { type: String, default: null },
+  treasuryPubkey: { type: String, default: null },
+  authorities: {
+    mint: { type: String, default: null },
+    freeze: { type: String, default: null },
+  },
 
-  // Extra Features
-  transferable: { type: Boolean, default: true },
-  taxFee: { type: Number, default: 0 },
-  useCases: [{ type: String }],
-  
-  createdAt: { type: Date, default: Date.now }
+  status: { type: String, enum: ["draft", "active", "locked", "archived"], default: "draft" },
+  createdAt: { type: Date, default: () => new Date() },
+  updatedAt: { type: Date, default: () => new Date() },
 });
 
-const Coin: Model<ICoin> = mongoose.models.Coin || mongoose.model<ICoin>('Coin', CoinSchema);
+CoinSchema.pre("save", function (next) {
+  (this as any).updatedAt = new Date();
+  next();
+});
+
+const Coin = models.Coin as Model<ICoin> || model('Coin', CoinSchema);
 
 export default Coin;
-

@@ -5,6 +5,8 @@ import { env } from "./config/env";
 import { registerRoutes } from "./routes";
 import { connectMongo, mongoReady } from "./db/mongo";
 
+// use connectMongo
+
 export function buildApp() {
   const app = Fastify({
     logger: {
@@ -26,6 +28,8 @@ export function buildApp() {
   app.get("/readyz", async () => ({
     mongo: mongoReady(),
   }));
+
+  connectMongo(env.MONGODB_URI);
 
 
   app.register(registerRoutes);

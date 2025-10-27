@@ -35,7 +35,6 @@ export async function verifyApiKey(req: FastifyRequest, reply: FastifyReply) {
         }
     }
 
-    // Add useful context to logs (without mutating the base logger)
     req.log.info({ companyId: req.company.id, route: req.company.routerPath }, "auth ok");
 
 }
