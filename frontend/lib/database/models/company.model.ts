@@ -20,6 +20,7 @@ const CompanySchema = new Schema({
   logo: { type: String, default: "" },
   apiKeyHash: { type: String, required: true },
   allowedOrigins: { type: [String], default: [] },
+  firstTimeLogIn: { type: Boolean, default: true },
 
   status: { type: String, enum: ["active", "suspended"], default: "active" },
   createdAt: { type: Date, default: () => new Date() },

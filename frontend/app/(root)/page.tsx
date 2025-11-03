@@ -1,14 +1,24 @@
+'use client'
+
 import { Rubik } from "next/font/google"
 import Landpage from "@/components/shared/Landpage";
 import Contact from "@/components/shared/Contact";
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 
 const rubikFont = Rubik({
     subsets: ["latin"],
     weight: ["400"]
 })
 
-const page = () => {
+export const handleSignOut = () => {
+        signOut();
+    }
+
+const Page = () => {
+
+    const {data: session, status} = useSession();
+
 
     return (
         // the laptop screen
@@ -31,9 +41,14 @@ const page = () => {
                         {/* The right part which have "Login", "Contact Us" */}
                         <div className="h-full w-160 flex flex-row justify-center items-center gap-2">
                             {/* The Login button */}
-                            <div className="h-25 w-60 rounded-md flex justify-center items-center">
-                                <p className="text-[30px] font-bold text-[#4223A4] bg-white cursor-pointer rounded-md px-10 py-2">Log in</p>
-                            </div>
+                            {status === "authenticated" && <div className="h-25 w-70 rounded-md flex justify-center items-center">
+                                <p className="text-[30px] font-bold text-[#4223A4] bg-white cursor-pointer rounded-md px-10 py-2" onClick={handleSignOut}>Log Out</p>
+                            </div>}
+                            {status === "unauthenticated" && <div className="h-25 w-70 rounded-md flex justify-center items-center">
+                                <Link href={'/log-in'} className="h-full w-full flex justify-center items-center">
+                                    <p className="text-[30px] font-bold text-[#4223A4] bg-white cursor-pointer rounded-md px-10 py-2">Log In</p>
+                                </Link>
+                            </div>}
                             {/* The Contact Us button */}
                             <div className="h-full w-full rounded-md flex justify-center items-center">
                                 <Contact />
@@ -74,4 +89,4 @@ const page = () => {
         </div >
     )
 }
-export default page
+export default Page

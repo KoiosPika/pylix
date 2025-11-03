@@ -8,3 +8,13 @@ export const getCompanyByEmail = async (email: string) => {
     const company = await Company.findOne({ email }).lean();
     return JSON.parse(JSON.stringify(company));
 }
+
+export const updateCompanyPassword = async (email: string, newPasswordHash: string) => {
+    await connectToDatabase();
+    const company = await Company.findOneAndUpdate(
+        { email },
+        { passwordHash: newPasswordHash, firstTimeLogIn: false },
+        { new: true }
+    ).lean();
+    return JSON.parse(JSON.stringify(company));
+}
