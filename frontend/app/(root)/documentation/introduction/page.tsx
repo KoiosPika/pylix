@@ -12,7 +12,7 @@ const page = () => {
     return (
         <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
             {/* the box in the middle of big screen */}
-            <div className="h-320 w-700 bg-[#ffffff] rounded-[60px] flex flex-row" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
+            <div className="h-320 w-700 bg-[#ffffff] rounded-[25px] flex flex-row" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
                 {/* the left part of the white box */}
                 <div className="h-full w-116 flex flex-col border-r-2 border-gray-300">
                     {/* the backward arrow */}
@@ -31,7 +31,7 @@ const page = () => {
                     </div>
                 </div>
                 {/* the right part of the white box */}
-                <div className="h-full w-584 bg-blue-300 rounded-r-[60px] flex flex-row">
+                <div className="h-full w-584 bg-gradient-to-r from-white via-blue-100 to-[#4c339d] rounded-r-[25px] flex flex-row">
                     {/* the left side of the right part */}
                     <div className="h-full w-320 flex flex-col gap-10">
                          {/* the Title */}
