@@ -16,6 +16,7 @@ import { handleSignOut } from "../page";
 import Image from "next/image";
 import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
 import CoinDialog from "@/components/shared/CoinDialog";
+import TransactionSum from "@/components/shared/TransactionSum";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
@@ -73,7 +74,7 @@ const Page = () => {
     // the laptop screen
     <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
       {/* the box in the middle of big screen */}
-      <div className="h-320 w-700 bg-[#ffffff] rounded-[60px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
+      <div className="h-320 w-700 bg-[#ffffff] rounded-[25px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
         {/* container for splitting the white box into three sections */}
         <div className="h-full w-full rounded-[60px] flex flex-row overflow-hidden">
           {/* the left part of the white box */}
@@ -151,13 +152,8 @@ const Page = () => {
                   <div className="h-16 w-full flex justify-center items-center">
                     <p className="text-[24px] font-bold text-gray-500">Oct 20,2021</p>
                   </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$DOG</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">10 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">2B567UIL0Q</p>
-                    </div>
+                  <div className="h-21 w-full flex flex-row justify-center items-center ">
+                    <TransactionSum/>
                   </div>
                   <div className="h-21 w-full flex flex-row justify-between items-center">
                     <p className="text-[27px] w-[90px] font-bold text-black ml-20">$NEXO</p>

@@ -24,9 +24,9 @@ const Page = () => {
         // the laptop screen
         <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
             {/* the box in the middle of big screen */}
-            <div className="h-320 w-700 bg-gradient-to-t from-[#48A2E1] via-[#3357B5] to-[#4223A4] rounded-[60px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
+            <div className="h-320 w-700 bg-gradient-to-t from-[#48A2E1] via-[#3357B5] to-[#4223A4] rounded-[25px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
                 {/* container for splitting the white box into two sections */}
-                <div className="h-full w-full rounded-[60px] flex flex-col overflow-hidden">
+                <div className="h-full w-full rounded-[25px] flex flex-col overflow-hidden">
                     {/* The top part of the page */}
                     <div className="h-40 w-full flex flex-row border-b-2 border-gray-300">
                         {/* The logo and website name part */}

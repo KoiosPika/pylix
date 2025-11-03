@@ -14,7 +14,7 @@ const page = () => {
     return (
         <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
             {/* the box in the middle of big screen */}
-            <div className="h-320 w-700 bg-[#ffffff] rounded-[60px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
+            <div className="h-320 w-700 bg-[#ffffff] rounded-[25px]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
                 {/* container for splitting the white box into three sections */}
                 <div className="h-full w-full rounded-[60px] flex flex-row overflow-hidden">
                     {/* the left part of the white box */}

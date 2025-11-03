@@ -61,121 +61,109 @@ export default function SettingsPage() {
                 </div>}
             {tab === "coin" &&
                 // The Entire Table
-                <table className={`h-265 w-398 flex flex-col rounded-4xl items-center overflow-hidden ${rubikFont.className}`} style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                    <tbody className="bg-white">
-                        {/* First Row */}
-                        <tr className="flex flex-row w-full border-b-2 border-gray-300">
-                            <td className="w-100 h-35 flex justify-center items-center border-gray-300 text-[35px] text-blue-500 font-bold">Symbol</td>
-                            <td className="w-100 h-35 flex justify-center items-center border-gray-300 text-[35px] text-blue-500 font-bold">Coin Name</td>
-                            <td className="w-100 h-35 flex justify-center items-center border-gray-300 text-[35px] text-blue-500 font-bold">Supply</td>
-                            <td className="w-100 h-35 flex justify-center items-center border-gray-300 text-[35px] text-blue-500 font-bold"></td>
-                        </tr>
-                        {/* Second Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-200">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* Third Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* Fourth Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-200">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* Fifth Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* Sixth Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-200">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* seventh Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* eight Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-200">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                        {/* ninth Row */}
-                        <tr className="flex flex-row border-b-2 border-gray-300">
-                            <td className="w-100 h-35 flex flex-row justify-center">
-                                <div className="h-25 w-50 flex justify-center items-center rounded-xl mt-5 bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4]" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
-                                    <div className="text-[45px] font-bold text-white">$SRN</div>
-                                </div>
-                            </td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">Monster</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300 font-bold text-[45px]">12000</td>
-                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
-                                <Button className={`h-25 w-60 text-[25px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer <br /> Ownership</Button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div className={`w-398 rounded-xl items-center overflow-hidden ${rubikFont.className}`} style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
+                    <div className="h-265 flex flex-col">
+                        <table className="w-full">
+                            <tbody className="bg-white">
+                                {/* Head of the table */}
+                                <tr className="flex flex-row w-full border-b-4">
+                                    <td className="w-100 h-35 flex justify-center items-center text-[35px] text-blue-500 font-bold">Coin Name</td>
+                                    <td className="w-100 h-35 flex justify-center items-center text-[35px] text-blue-500 font-bold">Symbol</td>
+                                    <td className="w-100 h-35 flex justify-center items-center text-[35px] text-blue-500 font-bold">Supply</td>
+                                    <td className="w-100 h-35 flex justify-center items-center text-[35px] text-blue-500 font-bold"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        {/* Body of the table */}
+                        <ScrollArea className="min-h-0 flex-1">
+                            <table className="w-full">
+                                <tbody className="">
+                                    {/* First Row */}
+                                    <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-100">
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* Second Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-white">
+                                       <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* Third Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-gray-100">
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* Fourth Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-white">
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* Fifth Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-gray-100">
+                                       <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* sixth Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-white">
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* seventh Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-gray-100">
+                                     <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                    <tr className=" h-[10px]"></tr>
+                                    {/* eight Row */}
+                                    <tr className="flex flex-row border-y-2 border-gray-300 bg-white">
+                                       <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">Monster</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">$SRN</td>
+                                        <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">12000</td>
+                                        <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            <Button className={`h-20 w-80 text-[28px] font-bold text-red-500 border-4 border-red-500 rounded-2xl bg-white`}>Transfer Ownership</Button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <ScrollBar className="bg-transparent"/>
+                        </ScrollArea>
+                    </div>
+
+                </div>
             }
         </div>
     )
