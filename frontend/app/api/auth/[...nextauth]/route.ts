@@ -21,10 +21,6 @@ const authOptions: NextAuthOptions = {
                     return null;
                 }
 
-                // query all companies
-                const companies = await Company.find();
-                console.log('All companies:', companies);
-
                 const company = await Company.findOne({ email: credentials.email });
                 console.log('Company found:', company);
 
