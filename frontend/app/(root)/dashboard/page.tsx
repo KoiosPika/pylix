@@ -8,9 +8,14 @@ import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
 import SessionChecker from "@/components/shared/SessionChecker";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Company, { ICompany } from "@/lib/database/models/company.model";
 import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
+import Link from "next/link";
+import { handleSignOut } from "../page";
+import Image from "next/image";
+import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
+import CoinDialog from "@/components/shared/CoinDialog";
 import TransactionSum from "@/components/shared/TransactionSum";
 
 const rubikFont = Rubik({
@@ -24,7 +29,7 @@ const Page = () => {
   const router = useRouter();
 
   const [company, setCompany] = useState<ICompany | null>(null);
-  const [email, setEmail] = useState<string>('');
+  const [coins, setCoins] = useState<any[]>([]);
 
   useEffect(() => {
     if (session.status === 'unauthenticated') {
@@ -35,7 +40,7 @@ const Page = () => {
   useEffect(() => {
     if (session.status === 'authenticated') {
       const sessionEmail = (session.data?.user?.email ?? '') as string;
-      
+
       async function fetchCompany() {
         const company = await getCompanyByEmail(sessionEmail);
         console.log('Fetched company:', company);
@@ -45,6 +50,17 @@ const Page = () => {
       fetchCompany();
     }
   }, [session.status, session.data?.user?.email]);
+
+  useEffect(() => {
+    if (company) {
+      async function fetchCoins() {
+        const coinsData = await getCoinsByCompanyId(company?._id || '');
+        setCoins(coinsData);
+      }
+
+      fetchCoins();
+    }
+  }, [company]);
 
   if (session.status === 'loading') {
     return (
@@ -64,21 +80,22 @@ const Page = () => {
           {/* the left part of the white box */}
           <div className="h-full w-116 flex flex-col border-r-2 border-gray-300">
             {/* the logo and app name part */}
-            <div className="h-55 w-full flex justify-center items-center flex-row gap-6">
+            <Link href={'/'} className="h-55 w-full flex justify-center items-center flex-row gap-6">
               <div className="h-25 w-25 rounded-full">
                 <img src="/logo.jpg" alt="icon" className="h-full w-full" />
               </div>
               <p className="text-[50px] font-bold text-black">Pylix</p>
-            </div>
+            </Link>
             {/* The profile and company name part */}
             <div className="h-118 w-full flex justify-center items-center flex-col gap-4">
-              <img src="/company.jpg" alt="icon" className=" h-40 w-40 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
+              <Image src={company?.logo || "/company.jpg"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
               <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
               <p className="text-[20px] font-normal text-black">{company?.email}</p>
+              <p className="text-[18px] border-2 border-gray-400 py-1 px-3 rounded-md font-normal text-black cursor-pointer" onClick={handleSignOut}>Log Out</p>
               <SessionChecker />
             </div>
             {/* the list part including dashboard, analytics */}
-            <div className="h-147 w-full flex flex-col">
+            <div className="h-147 w-full flex flex-col"> 
               {/* menu part */}
               <Sidebar />
               {/* the part below the menu */}
@@ -104,177 +121,9 @@ const Page = () => {
               <ScrollArea className="py-2 px-10 h-[310px] w-full">
                 <div className="flex gap-7">
                   {/*First Coin*/}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$AXEL</p>
-                        <p className="text-[20px] font-normal text-black">AXEL.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-green-700">+5.02%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">20,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">10,000</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/*The second Coin */}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$NEXO</p>
-                        <p className="text-[20px] font-normal text-black">NEXO.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-red-600">-3.02%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">16,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">7,000</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/*The third coin */}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$PEXA</p>
-                        <p className="text-[20px] font-normal text-black">PEXA.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-green-700">+10.05%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">30,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">15,000</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/*The fourth coin */}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$MIRA</p>
-                        <p className="text-[20px] font-normal text-black">MIRA.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-red-600">-1.02%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">3,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">600</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/*The fifth coin */}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$SOVA</p>
-                        <p className="text-[20px] font-normal text-black">SOVA.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-red-600">-8.02%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">13,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">4,000</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/*The sixth coin */}
-                  <div className="h-[290px] w-[290px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
-                    <div className="h-[110px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[35px] font-bold text-black">$LUMO</p>
-                        <p className="text-[20px] font-normal text-black">LUMO.Inc</p>
-                      </div>
-                      <div className="h-[110px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[25px] font-normal text-black">$0.00001</p>
-                        <p className="text-[20px] font-bold text-green-700">+7.02%</p>
-                      </div>
-                    </div>
-                    <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
-                      <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
-                    </div>
-                    <div className="h-[100px] w-full flex items-center flex-row">
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Total Tokens</p>
-                        <p className="text-[20px] font-bold text-black">60,000</p>
-                      </div>
-                      <div className="h-[100px] w-[3px] bg-gray-300"></div>
-                      <div className="h-full w-[145px] flex justify-center items-center flex-col px-[14px] gap-1">
-                        <p className="text-[18px] font-bold text-black">Distributed</p>
-                        <p className="text-[20px] font-bold text-green-700">20,000</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="h-[290px] w-[290px]  bg-gray-300 rounded-lg"></div>
-                  <div className="h-[290px] w-[290px]  bg-gray-300 rounded-lg"></div>
-                  <div className="h-[290px] w-[290px]  bg-gray-300 rounded-lg"></div>
-                  <div className="h-[290px] w-[290px]  bg-gray-300 rounded-lg"></div>
+                  {coins && coins.map((coin, index) => (
+                    <CoinDialog key={index} coin={coin} />
+                  ))}
                 </div>
                 <ScrollBar orientation="horizontal" className="hidden" />
               </ScrollArea>

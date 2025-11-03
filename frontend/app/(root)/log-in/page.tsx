@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
 
 const rubikFont = Rubik({
     subsets: ["latin"],
@@ -38,7 +39,14 @@ const Page = () => {
         } else {
             setLoading(false);
             setCreds({ email: "", password: "" });
-            router.push('/dashboard');
+
+            const company = await getCompanyByEmail(creds.email);
+
+            if (company && company.firstTimeLogIn) {
+                router.push('/change-password');
+            } else {
+                router.push('/dashboard');
+            }
         }
     };
 
@@ -52,7 +60,7 @@ const Page = () => {
                     {/* The top part of the page */}
                     <div className="h-40 w-full flex flex-row border-b-2 border-gray-300">
                         {/* The logo and website name part */}
-                        <Link href={'/landingpage'} className="h-full w-130 flex flex-row justify-center items-center gap-6 cursor-pointer">
+                        <Link href={'/'} className="h-full w-130 flex flex-row justify-center items-center gap-6 cursor-pointer">
                             <div className="h-35 w-35 rounded-full p-5 bg-white">
                                 <img src="/logo.jpg" alt="icon" className="h-full w-full" />
                             </div>
@@ -95,7 +103,7 @@ const Page = () => {
                                 />
 
                             </div>
-                            <button onClick={handleSignIn} className="bg-gradient-to-r w-4/5 h-[60px] text-[25px] font-semibold from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md p-2 mt-10">Log In</button>
+                            <button onClick={handleSignIn} className="bg-gradient-to-r w-4/5 h-[60px] text-[25px] font-semibold from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md p-2 mt-10">{loading ? 'Loading...' : 'Log In'}</button>
                             {/* forgot password link */}
                             <Link href="/forgot-password" className="text-blue-500 mt-4 text-[20px]">Forgot Password?</Link>
                         </div>

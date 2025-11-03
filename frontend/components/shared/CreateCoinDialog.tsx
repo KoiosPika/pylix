@@ -9,10 +9,13 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Input } from "../ui/input"
 import { Rubik } from "next/font/google"
 import Image from "next/image"
+import { createNewCoin } from "@/lib/database/actions/coin.actions"
+import { useSession } from "next-auth/react"
+import { getCompanyByEmail } from "@/lib/database/actions/company.actions"
 
 const rubikFont = Rubik({
     subsets: ["latin"],
@@ -33,6 +36,24 @@ const CreateCoinDialog = () => {
     const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
     // dummy
     const [data, setData] = useState<MintResponse | null>(null)
+    const [company, setCompany] = useState<any>(null)
+    const { data: session } = useSession();
+
+    useEffect(() => {
+        if (session && session.user) {
+            const fetchCompany = async () => {
+                try {
+                    const res = await getCompanyByEmail(session?.user?.email!);
+                    const companyData = res;
+                    setCompany(companyData);
+                    console.log("Fetched company data:", companyData);
+                } catch (error) {
+                    console.error("Error fetching company data:", error);
+                }
+            };
+            fetchCompany();
+        }
+    },[session])
 
     const handleCreateCoin = async () => {
         const payload = {
@@ -41,7 +62,7 @@ const CreateCoinDialog = () => {
             amount: "1000000000",
             metadata: {
                 name: newCoinData.name,
-                symbol: newCoinData.symbol,
+                symbol: newCoinData.symbol.toUpperCase(),
                 uri: "https://example.com/metadata.json"
             }
         }
@@ -64,6 +85,18 @@ const CreateCoinDialog = () => {
             if (res.ok) {
                 console.log("Coin created successfully:", data);
                 setData({ mint: data.mint, ata: data.ata, txSigMint: data.txSigMint });
+
+                await createNewCoin({
+                    companyId: "68f5f4c35872994f1c12f124",
+                    name: newCoinData.name,
+                    symbol: newCoinData.symbol,
+                    decimals: 9,
+                    supply: newCoinData.supply,
+                    mintAddress: data.mint,
+                    metadataUri: "https://example.com/metadata.json",
+                    treasuryPubkey: "your_treasury_pubkey"
+                });
+
                 setStatus("success");
             } else {
                 console.error("Error creating coin:", data);
