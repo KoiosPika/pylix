@@ -4,6 +4,7 @@ import {
     createAssociatedTokenAccountInstruction,
     createTransferCheckedInstruction,
     createMintToCheckedInstruction,
+    getMint as splGetMint
 } from "@solana/spl-token";
 import bs58 from "bs58";
 import Coin from "../coin/coin.model";
@@ -15,6 +16,11 @@ interface SendRequest {
     userWallet: string;
     amount: string;
     idempotencyKey: string;
+}
+
+function toBaseUnits(amountStr: string, decimals: number): bigint {
+  if (!/^\d+$/.test(amountStr)) throw { statusCode: 400, message: "Amount must be an integer string" };
+  return BigInt(amountStr) * (10n ** BigInt(decimals));
 }
 
 function getConnection() {
@@ -179,16 +185,31 @@ export async function mintNow(req: SendRequest) {
     const mint = new PublicKey(coin.mintAddress || "");
     const decimals = coin.decimals;
 
+    const mintInfo = await splGetMint(conn, mint, "confirmed");
+
+    if (!mintInfo.mintAuthority) {
+        throw { statusCode: 400, message: "Mint authority is null (locked); cannot mint" };
+    }
+
+    if (!mintInfo.mintAuthority.equals(signer.publicKey)) {
+        throw {
+            statusCode: 403,
+            message: `Not current mint authority. On-chain=${mintInfo.mintAuthority.toBase58()} platform=${signer.publicKey.toBase58()}`
+        };
+    }
+
     const userWalletToPubkey = new PublicKey(userWallet);
 
     const { ata: toAta, instructions: toAtaInstructions } = await ensureAta(conn, signer.publicKey, userWalletToPubkey, mint);
     const amountToNumber = Number(amount);
 
+    const baseUnits = toBaseUnits(amount, decimals);
+
     if (isNaN(amountToNumber) || amountToNumber <= 0) {
         throw { statusCode: 400, message: "Invalid amount" };
     }
 
-    const instructions = []
+    const instructions = [];
 
     if (toAtaInstructions.length > 0) {
         instructions.push(toAtaInstructions);
