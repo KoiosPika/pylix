@@ -12,6 +12,7 @@ type MintResponse = {
     mintAddress: string;
     metadataUri: string;
     treasuryPubkey: string;
+    authorities: { mint: string; freeze: string; };
 }
 
 export async function createNewCoin(newCoinData: MintResponse) {
@@ -27,6 +28,10 @@ export async function createNewCoin(newCoinData: MintResponse) {
         mintAddress: newCoinData.mintAddress,
         metadataUri: newCoinData.metadataUri,
         treasuryPubkey: newCoinData.treasuryPubkey,
+        authorities: {
+            mint: newCoinData.authorities.mint,
+            freeze: newCoinData.authorities.freeze || null,
+        },
     });
 
     return;
@@ -38,4 +43,22 @@ export async function getCoinsByCompanyId(companyId: string) {
     const coins = await Coin.find({ companyId });
     console.log("COINS FOUND: ", coins);
     return JSON.parse(JSON.stringify(coins));
+}
+
+export async function getCoinById(coinId: string) {
+    await connectToDatabase();
+
+    const coin = await Coin.findById(coinId);
+    console.log("COIN FOUND: ", coin);
+    return JSON.parse(JSON.stringify(coin));
+}
+
+export async function getRecipientAddress() {
+    const recipientAddress = process.env.RECIPIENT_ADDRESS;
+    if (!recipientAddress) {
+        throw new Error("Recipient address is not defined");
+    }
+
+    const recipient = { address: recipientAddress };
+    return JSON.parse(JSON.stringify(recipient));
 }

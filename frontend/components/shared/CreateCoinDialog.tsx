@@ -13,7 +13,7 @@ import React, { useEffect, useState } from 'react'
 import { Input } from "../ui/input"
 import { Rubik } from "next/font/google"
 import Image from "next/image"
-import { createNewCoin } from "@/lib/database/actions/coin.actions"
+import { createNewCoin, getRecipientAddress } from "@/lib/database/actions/coin.actions"
 import { useSession } from "next-auth/react"
 import { getCompanyByEmail } from "@/lib/database/actions/company.actions"
 
@@ -56,9 +56,14 @@ const CreateCoinDialog = () => {
     },[session])
 
     const handleCreateCoin = async () => {
+
+        const recipientAddress = await getRecipientAddress();
+
+        console.log("Recipient Address: ", recipientAddress.address);
         const payload = {
             decimals: 9,
-            recipient: "2NEbW3bX8t6mXgY4nYz8v6v1h3bF8g5h7J9f8g6h5j4k",
+            // recipient must be base 58 and between 32 and 44 characters
+            recipient: recipientAddress.address,
             amount: "1000000000",
             metadata: {
                 name: newCoinData.name,
@@ -94,7 +99,8 @@ const CreateCoinDialog = () => {
                     supply: newCoinData.supply,
                     mintAddress: data.mint,
                     metadataUri: "https://example.com/metadata.json",
-                    treasuryPubkey: "your_treasury_pubkey"
+                    treasuryPubkey: "your_treasury_pubkey",
+                    authorities: { mint: data.authorities_mint, freeze: data.authorities_freeze || null }
                 });
 
                 setStatus("success");

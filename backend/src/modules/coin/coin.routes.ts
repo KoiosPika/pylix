@@ -4,6 +4,10 @@ import { verifyApiKey } from "../../middlewares/apikey";
 import Coin from "./coin.model";
 import { Types } from "mongoose";
 import { mintNow } from "../transaction/transaction.service";
+import ca from "zod/v4/locales/ca.js";
+import { getPlatformPublicKey } from "../../solana/signer";
+import { PublicKey } from "@solana/web3.js";
+import { setMintAuthority } from "../../solana/token";
 
 export async function coinRoutes(app: FastifyInstance) {
     app.addHook("preHandler", verifyApiKey);
@@ -36,6 +40,10 @@ export async function coinRoutes(app: FastifyInstance) {
             const companyId = new Types.ObjectId(req.company!.id);
             const coin = await Coin.create({
                 companyId,
+                authorities: {
+                    mint: getPlatformPublicKey().toBase58(),
+                    freeze: getPlatformPublicKey().toBase58(),
+                },
                 ...parsed.data,
                 currentSupply: parsed.data.initialSupply ?? "0",
                 status: "draft",
@@ -77,5 +85,60 @@ export async function coinRoutes(app: FastifyInstance) {
 
         const res = await mintNow(parsed.data);
         return reply.status(200).send(res);
+    });
+
+    app.post("/v1/coins/transfer-ownership", async (req, reply) => {
+        const Body = z.object({
+            coinId: z.string(),
+            newMintAuthority: z.string().nullable().optional(),
+        });
+
+        const parsed = Body.safeParse(req.body);
+        if (!parsed.success) {
+            return reply.status(400).send({ error: "Invalid body", details: parsed.error.flatten() });
+        }
+
+        const { coinId, newMintAuthority } = parsed.data;
+
+        try {
+            const coin = await Coin.findById(coinId);
+
+            if (!coin) {
+                return reply.status(404).send({ error: "Coin not found" });
+            }
+
+            const platformPK = getPlatformPublicKey().toBase58();
+
+            if (coin.authorities.mint && coin.authorities.mint !== platformPK) {
+                return reply.status(400).send({ error: "Cannot transfer ownership of a coin with a custom mint authority" });
+            }
+
+            const mint = new PublicKey(coin.mintAddress!);
+            const txSignature : {mintAuthority?: string; freezeAuthority?: string} = {};
+
+            if (newMintAuthority){
+                const newMintAuthPK = new PublicKey(newMintAuthority);
+
+                const sig = await setMintAuthority({
+                    mint,
+                    newAuthority: newMintAuthPK,
+                    type: "MintTokens",
+                });
+
+                txSignature["mintAuthority"] = sig;
+            }
+
+            await Coin.findByIdAndUpdate(coinId, {
+                authorities: {
+                    mint: txSignature.mintAuthority,
+                    freeze: coin.authorities.freeze,
+                },
+            });
+
+            return reply.status(200).send({ message: "Ownership transferred", transactionSignatures: txSignature });
+        } catch (err: any) {
+            req.log.error({ err }, "Failed to transfer coin ownership");
+            return reply.status(500).send({ error: "Internal Server Error" });
+        }
     });
 }
