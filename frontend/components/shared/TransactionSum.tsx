@@ -3,60 +3,72 @@ import React from "react";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTrigger, DialogTitle, DialogClose } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { transactions, type Transaction } from "@/lib/abc";
 
 const rubikFont = Rubik({
     subsets: ["latin"],
     weight: ["400"]
 })
 
-const TransactionSum = () => {
+type TransactionProps = {
+    tx: Transaction;
+    trigger: React.ReactNode;
+};
+
+//Get date from string
+function toDate(v: string | Date): Date {
+    return v instanceof Date ? v : new Date(v);
+}
+
+// To make dat of the format (Month Day, Year)
+function formatDate(d: Date) {
+    const month = d.toLocaleString("en-US", { month: "short" });
+    const day = d.getDate();
+    const year = d.getFullYear();
+    return `${month} ${day},${year}`;
+}
+
+const TransactionSum: React.FC<TransactionProps> = ({tx, trigger}) => {
     return (
         <Dialog>
-            <DialogTrigger>
-                <Button className="h-21 w-full flex flex-row justify-between items-center bg-transparent hover:bg-gray-200">
-                    <p className={`text-[27px] w-[90px] font-bold text-black ml-20 ${rubikFont.className}`}>$DOG</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                        <p className={`text-[18px] font-normal text-black ${rubikFont.className}`}>10 Tokens</p>
-                        <p className={`text-[16px] font-bold text-black ${rubikFont.className}`}>2B567UIL0Q</p>
-                    </div>
-                </Button>
+            <DialogTrigger asChild>
+                {trigger}
             </DialogTrigger>
-            <DialogContent className={`h-225 w-170 bg-[#292A2D] ${rubikFont.className}`}>
+            <DialogContent className={`h-225 w-170 bg-[#FAFAFB] ${rubikFont.className}`}>
                 <DialogHeader>
                     <DialogTitle className="h-15 w-full flex flex-col justify-center">
-                        <p className="text-[40px] font-normal text-gray-300">Transaction Info</p>
+                        <p className="text-[40px] font-bold text-black">Transaction Info</p>
                     </DialogTitle>
-                    <DialogClose className={`absolute right-3 top-3 text-bold text-white text-[25px] text-bold ${rubikFont.className}`}>
+                    <DialogClose className={`absolute right-3 top-3 text-bold text-black text-[25px] text-bold ${rubikFont.className}`}>
                         X
                     </DialogClose>
                 </DialogHeader>
                 <div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
-                        <p className="text-[25px] text-gray-300 font-normal">Name of Coin:</p>
-                        <div className="h-[50px] bg-[#1C1C1E] rounded-lg "></div>
+                        <p className="text-[25px] text-black font-bold">Name of Coin:</p>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-lg flex items-center pl-3 text-[25px]">{tx.name ?? ""}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
-                        <p className="text-[25px] text-gray-300 font-normal">Symbol of Coin:</p>
-                        <div className="h-[50px] bg-[#1C1C1E] rounded-xl"></div>
+                        <p className="text-[25px] text-black font-bold">Symbol of Coin:</p>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[25px]">{tx.symbol}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
-                        <p className="text-[25px] text-gray-300 font-normal">Number of Tokens:</p>
-                        <div className="h-[50px] bg-[#1C1C1E] rounded-xl"></div>
+                        <p className="text-[25px] text-black font-bold">Number of Tokens:</p>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[25px]">{Number(tx.amount).toLocaleString()}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
-                        <p className="text-[25px] text-gray-300 font-normal">Date of Transaction:</p>
-                        <div className="h-[50px] bg-[#1C1C1E] rounded-xl"></div>
+                        <p className="text-[25px] text-black font-bold">Date of Transaction:</p>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[25px]">{formatDate(toDate(tx.createdAt))}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
-                        <p className="text-[25px] text-gray-300 font-normal">Destination wallet ID:</p>
-                        <div className="h-[50px] bg-[#1C1C1E] rounded-xl"></div>
+                        <p className="text-[25px] text-black font-bold">Destination wallet ID:</p>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[20px]">{tx.userWallet}</div>
                     </div>
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
                         <div className={`h-15 w-full flex items-center justify-center ${rubikFont.className}`}>
-                            <Button className="h-15 w-60 text-[30px] bg-transparent border-3 border-[#86B0F1] text-[#86B0F1]">Done</Button>
+                            <Button className="h-15 w-60 text-[30px] bg-[#155DFC] text-white">Done</Button>
                         </div>
                     </DialogClose>
                 </DialogFooter>
