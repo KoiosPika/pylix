@@ -8,7 +8,7 @@ import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
 import SessionChecker from "@/components/shared/SessionChecker";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { use, useEffect, useState } from "react";
+import { useRef, useEffect, useState} from "react";
 import Company, { ICompany } from "@/lib/database/models/company.model";
 import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
 import Link from "next/link";
@@ -17,6 +17,7 @@ import Image from "next/image";
 import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
 import CoinDialog from "@/components/shared/CoinDialog";
 import TransactionSum from "@/components/shared/TransactionSum";
+import TransactionPanel from "@/components/shared/TransactionPanel";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
@@ -30,6 +31,8 @@ const Page = () => {
 
   const [company, setCompany] = useState<ICompany | null>(null);
   const [coins, setCoins] = useState<any[]>([]);
+
+  const bellSound = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     if (session.status === 'unauthenticated') {
@@ -70,6 +73,14 @@ const Page = () => {
     );
   }
 
+  const trackNewTransactions = () => {
+    const soundElement = bellSound.current;
+    if (!soundElement) return;
+    soundElement.pause();
+    soundElement.currentTime = 0;
+    soundElement.play().catch(() => {});
+  }
+
   return (
     // the laptop screen
     <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
@@ -95,7 +106,7 @@ const Page = () => {
               <SessionChecker />
             </div>
             {/* the list part including dashboard, analytics */}
-            <div className="h-147 w-full flex flex-col"> 
+            <div className="h-147 w-full flex flex-col">
               {/* menu part */}
               <Sidebar />
               {/* the part below the menu */}
@@ -142,195 +153,14 @@ const Page = () => {
               <div className="h-[140px] w-full flex items-center flex-row p-[50px]">
                 <p className="text-[35px] font-bold text-black hover:font-bold">Transactions</p>
                 <div className="ml-auto h-14 w-14 rounded-sm">
+                  <audio ref={bellSound} src="/bell.mp3" preload="auto"/>
                   <img src="/bell.svg" alt="icon" className="h-full w-full" />
                 </div>
               </div>
               {/*the transaction time and value */}
               <div className="h-full">
                 <ScrollArea className="h-280">
-                  {/*the transaction during the first date */}
-                  <div className="h-16 w-full flex justify-center items-center">
-                    <p className="text-[24px] font-bold text-gray-500">Oct 20,2021</p>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-center items-center ">
-                    <TransactionSum/>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$NEXO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-red-600 to-orange-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">6 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">BN89OJ345W</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$AXEL</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-pink-500 to-yellow-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">20 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">TH56POL294</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$PEXA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-orange-950 to-gray-400 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">2 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">MU9VE2503I</p>
-                    </div>
-                  </div>
-                  {/*Separation Box*/}
-                  <div className="h-10 w-full"></div>
-                  {/*the transaction during the second date*/}
-                  <div className="h-16 w-full flex justify-center items-center">
-                    <p className="text-[24px] font-bold text-gray-500">Oct 18,2021</p>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$MIRA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">36 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">001QSUB63X</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$ZARO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-red-600 to-orange-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">112 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">9O16HTS77Z</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$SOVA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-pink-500 to-yellow-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">70 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">81PPS5WOW4</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$ZARO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-orange-950 to-gray-400 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">11 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">IU37GH5XX4</p>
-                    </div>
-                  </div>
-                  {/*Separation Box*/}
-                  <div className="h-10 w-full"></div>
-                  {/*the transaction during the second date*/}
-                  <div className="h-16 w-full flex justify-center items-center">
-                    <p className="text-[24px] font-bold text-gray-500">Sep 25,2021</p>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$LUMO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">48 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">001QSUB63X</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$SOVA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-red-600 to-orange-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">105 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">9O16HTS77Z</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$PEXA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-pink-500 to-yellow-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">9 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">81PPS5WOW4</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$DOG</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-orange-950 to-gray-400 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">56 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">L0SER71F9A</p>
-                    </div>
-                  </div>
-                  {/*Separation Box*/}
-                  <div className="h-10 w-full"></div>
-                  {/*the transaction during the second date*/}
-                  <div className="h-16 w-full flex justify-center items-center">
-                    <p className="text-[24px] font-bold text-gray-500">Aug 10,2021</p>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$LUMO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">48 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">001QSUB63X</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$SOVA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-red-600 to-orange-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">105 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">9O16HTS77Z</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$PEXA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-pink-500 to-yellow-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">9 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">81PPS5WOW4</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$DOG</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-orange-950 to-gray-400 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">56 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">L0SER71F9A</p>
-                    </div>
-                  </div>
-                  {/*Separation Box*/}
-                  <div className="h-10 w-full"></div>
-                  {/*the transaction during the second date*/}
-                  <div className="h-16 w-full flex justify-center items-center">
-                    <p className="text-[24px] font-bold text-gray-500">Jul 7,2021</p>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$LUMO</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-blue-500 to-green-300 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">48 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">001QSUB63X</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$SOVA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-red-600 to-orange-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">105 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">9O16HTS77Z</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center ">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$PEXA</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-pink-500 to-yellow-200 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">9 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">81PPS5WOW4</p>
-                    </div>
-                  </div>
-                  <div className="h-21 w-full flex flex-row justify-between items-center">
-                    <p className="text-[27px] w-[90px] font-bold text-black ml-20">$DOG</p>
-                    <div className="h-[50px] w-[5px] bg-gradient-to-b from-orange-950 to-gray-400 rounded-sm"></div>
-                    <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
-                      <p className="text-[18px] font-normal text-black">56 Tokens</p>
-                      <p className="text-[16px] font-bold text-black">L0SER71F9A</p>
-                    </div>
-                  </div>
+                  <TransactionPanel onNewTransaction={trackNewTransactions} />
                   <ScrollBar orientation="vertical" className="hidden" />
                 </ScrollArea>
               </div>

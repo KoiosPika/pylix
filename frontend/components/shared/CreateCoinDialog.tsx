@@ -7,6 +7,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
+    DialogClose
 } from "@/components/ui/dialog"
 
 import React, { useEffect, useState } from 'react'
@@ -53,7 +54,7 @@ const CreateCoinDialog = () => {
             };
             fetchCompany();
         }
-    },[session])
+    }, [session])
 
     const handleCreateCoin = async () => {
         const payload = {
@@ -124,31 +125,43 @@ const CreateCoinDialog = () => {
                     <p className="text-[27px] font-bold text-white">Create New Coin</p>
                 </div>
             </DialogTrigger>
-            {status === "idle" && <DialogContent className={`w-[500px] h-[450px] ${rubikFont.className}`}>
+            {status === "idle" && <DialogContent className={`w-[560px] h-[645px] ${rubikFont.className}`}>
                 <DialogHeader>
-                    <DialogTitle className="text-[30px]">Create New Coin</DialogTitle>
+                    <DialogTitle className="text-[30px] pb-6 pt-1">Create New Coin</DialogTitle>
+                    <DialogClose className={`absolute right-3 top-3 text-bold text-black text-[25px] text-bold ${rubikFont.className}`}>
+                        X
+                    </DialogClose>
                 </DialogHeader>
-                <Input
-                    className="h-[60px] w-full text-[25px] placeholder:text-[25px] border-black"
-                    value={newCoinData.name}
-                    onChange={(e) => setNewCoinData({ ...newCoinData, name: e.target.value })}
-                    placeholder="Coin Name" />
-                <div className="flex flex-row items-center w-full gap-3 mb-2">
-                    <p className="text-[25px]">$</p>
+                <div className="flex flex-col gap-3">
+                    <p className="text-[25px] text-black font-bold">Name of Coin:</p>
                     <Input
-                        className="h-[60px] w-full text-[25px] placeholder:text-[25px] placeholder:lowercase uppercase border-black"
-                        value={newCoinData.symbol}
-                        onChange={(e) => setNewCoinData({ ...newCoinData, symbol: e.target.value })}
-                        placeholder="Coin Symbol" />
+                        className="h-[60px] w-full text-[25px] placeholder:text-[25px] bg-[#E6E6EF]"
+                        value={newCoinData.name}
+                        onChange={(e) => setNewCoinData({ ...newCoinData, name: e.target.value })}
+                        placeholder="Coin Name" />
                 </div>
-                <Input
-                    className="h-[60px] w-full text-[25px] placeholder:text-[25px] border-black"
-                    type="number"
-                    value={newCoinData.supply}
-                    onChange={(e) => setNewCoinData({ ...newCoinData, supply: e.target.value })}
-                    placeholder="Initial Supply" />
-                <div>
-                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={handleCreateCoin} disabled={loading}>
+                <div className="flex flex-col gap-3 pt-5">
+                    <p className="text-[25px] text-black font-bold">Coin Symbol:</p>
+                    <div className="flex flex-row items-center w-full gap-3 mb-2">
+                        <p className="text-[25px]">$</p>
+                        <Input
+                            className="h-[60px] w-full text-[25px] placeholder:text-[25px] placeholder:lowercase uppercase bg-[#E6E6EF]"
+                            value={newCoinData.symbol}
+                            onChange={(e) => setNewCoinData({ ...newCoinData, symbol: e.target.value })}
+                            placeholder="Coin Symbol" />
+                    </div>
+                </div>
+                <div className="flex flex-col gap-3 pt-5">
+                    <p className="text-[25px] text-black font-bold">Initial Supply:</p>
+                    <Input
+                        className="h-[60px] w-full text-[25px] placeholder:text-[25px] bg-[#E6E6EF]"
+                        type="number"
+                        value={newCoinData.supply}
+                        onChange={(e) => setNewCoinData({ ...newCoinData, supply: e.target.value })}
+                        placeholder="Initial Supply" />
+                </div>
+                <div className="flex justify-center items-center">
+                    <button className="h-15 w-60 bg-[#155DFC] text-white rounded-md mt-4 font-bold text-[25px]" onClick={handleCreateCoin} disabled={loading}>
                         {loading ? "Creating..." : "Create"}
                     </button>
                 </div>
@@ -184,7 +197,7 @@ const CreateCoinDialog = () => {
                     <DialogDescription className="text-[20px]">We apologize, some unexpected error occurred.</DialogDescription>
                 </DialogHeader>
                 <div>
-                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={() => {setStatus("idle") ; setData(null); setNewCoinData({ name: "", symbol: "", supply: "" })}}>
+                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={() => { setStatus("idle"); setData(null); setNewCoinData({ name: "", symbol: "", supply: "" }) }}>
                         Try Again
                     </button>
                 </div>
