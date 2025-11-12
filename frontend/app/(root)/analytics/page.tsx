@@ -1,9 +1,9 @@
 import { Rubik } from "next/font/google"
 import Sidebar from "@/components/shared/Sidebar";
 import Doughnut from "@/components/shared/Doughnut"
-import BarChart from "@/components/shared/BarChart";
-import barcharts from "../../../barcharts.json"
 import metadata from "../../../metadata.json"
+import BarChart from "@/components/shared/BarChart";
+import PerformanceLine from "@/components/shared/PerformanceLine";
 
 const rubikFont = Rubik({
     subsets: ["latin"],
@@ -43,94 +43,61 @@ const page = () => {
                     {/*The right part of the white box */}
                     <div className="h-full w-584 bg-white flex flex-col">
                         {/*The top part of the right part */}
-                        <div className="h-107 w-full flex justify-between items-center flex-row gap-2 p-[80px]">
-                            {/*The left box */}
-                            <div className="h-103 w-140 bg-white border-2 border-gray-400 rounded-xl flex justify-center items-center flex-col">
-                                <p className="text-[90px] font-bold text-black">2,594</p>
-                                <p className="text-[25px] font-normal text-gray-400">Active Players</p>
-                            </div>
-                            {/*The middle box */}
-                            <div className="h-103 w-140 bg-white border-2 border-gray-400 rounded-xl flex flex-col">
+                        <div className="h-155 w-full flex justify-between items-center flex-row p-[70px]">
+                            {/*The left part */}
+                            <div className="h-130 w-380 border-2 border-gray-400 rounded-xl flex flex-col gap-3 bg-white">
                                 <div className="h-13 w-full flex items-center px-3">
-                                    <p className="text-[23px] font-normal text-gray-500">Allocated vs Distributed Tokens</p>
+                                    <p className="text-[30px] font-normal text-gray-500">Allocated Vs. Distributed Coins</p>
                                 </div>
-                                <div className="h-85 w-full flex justify-center items-center">
+                                <div className="h-120 w-full flex justify-center items-center">
+                                    <BarChart
+                                        labels={["$SRN", "$DOG", "$SIMS", "$CAT", "$OWL", "$ORCH", "$LYD", "$MRV"]}
+                                        allocated={[9000, 20000, 5700, 7000, 1900, 12000, 5000, 6700]}
+                                        distributed={[4000, 4000, 1200, 3500, 600, 11000, 2000, 3500]} 
+                                        allocatedTitle={"Allocated"} 
+                                        distributedTitle={"Distributed"}/>
+                                </div>
+                            </div>
+                            {/*The right part */}
+                            <div className="h-120 w-155 rounded-xl flex flex-col items-center justify-center bg-white gap-7">
+                                <div className="relative aspect-video flex justify-center">
+                                    <video className="h-79 w-full" src="/bitcoin.mp4" loop autoPlay={true} muted preload="metadata" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey', height: 350, width: 350, borderRadius: "50%" }} />
+                                </div>
+                                <div className="h-110 w-100 flex flex-col justify-center items-center gap-5 border-2 border-gray-400 rounded-xl">
+                                    <div className="h-13 w-full flex justify-center px-3">
+                                        <p className="text-[30px] font-normal text-gray-500">Number of Coins Owned</p>
+                                    </div>
+                                    <div className="h-14 w-full flex justify-center items-center px-3">
+                                        <p className="text-[60px] font-bold text-black">200</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {/*The bottom part of the right part */}
+                        <div className="h-170 w-full flex justify-between items-center flex-row pr-[70px] pl-[70px]">
+                            {/*The right part */}
+                            <div className="h-150 w-380 border-2 border-gray-400 rounded-xl flex flex-col gap-3 bg-white">
+                                <div className="h-13 w-full flex items-center px-3">
+                                    <p className="text-[30px] font-normal text-gray-500">Coins Performance</p>
+                                </div>
+                                <div className="h-120 w-full flex justify-center items-center">
+                                    <PerformanceLine
+                                        initialData={[400, 1000, 300, 5000, 2300, 260, 4300, 200, 160, 610, 5020,
+                                            930, 4100, 8200, 410, 6090]}/>
+                                </div>
+                            </div>
+                            {/*The left part */}
+                            <div className="h-150 w-155 bg-white border-2 border-gray-400 rounded-xl flex flex-col gap-7">
+                                <div className="h-20 w-full flex items-center px-3">
+                                    <p className="text-[30px] font-normal text-gray-500">Coins</p>
+                                </div>
+                                <div className="h-100 w-full flex justify-center items-center">
                                     <Doughnut
                                         labels={metadata[0].labels}
                                         values={metadata[0].values}
                                         colors={metadata[0].colors}
                                         hovercolors={metadata[0].hovercolors}
                                     />
-                                </div>
-                            </div>
-                            {/*The right box */}
-                            <div className="h-103 w-220 bg-white border-2 border-gray-400 rounded-xl flex flex-col">
-                                <div className="h-13 w-full flex items-center px-3">
-                                    <p className="text-[23px] font-normal text-gray-500">Players Age Distribution</p>
-                                </div>
-                                <div className="h-85 w-full flex justify-center items-center">
-                                    <BarChart
-                                        title={barcharts[0].title}
-                                        labels={barcharts[0].labels}
-                                        values={barcharts[0].values}
-                                        colors={barcharts[0].backgroundColor}
-                                        borderColors={barcharts[0].borderColor}
-                                        hovercolors={barcharts[0].hoverBackgroundColor}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                        {/*The middle part of the right part */}
-                        <div className="h-107 w-full flex justify-between items-center flex-row p-[80px]">
-                            {/*The left part */}
-                            <div className="h-103 w-380 bg-white border-2 border-gray-400 rounded-xl flex flex-col">
-                                <div className="h-13 w-full flex items-center px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Daily Tokens Earned</p>
-                                </div>
-                                <div className="h-85 w-full flex justify-center items-center">
-                                    <BarChart
-                                        title={barcharts[1].title}
-                                        labels={barcharts[1].labels}
-                                        values={barcharts[1].values}
-                                        colors={barcharts[1].backgroundColor}
-                                        borderColors={barcharts[1].borderColor}
-                                        hovercolors={barcharts[1].hoverBackgroundColor}
-                                    />
-                                </div>
-                            </div>
-                            {/*The right part */}
-                            <div className="h-103 w-140 bg-white border-2 border-gray-400 rounded-xl flex flex-col">
-                                <div className="h-13 w-full flex items-center px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Gender</p>
-                                </div>
-                                <div className="h-85 w-full flex justify-center items-center">
-                                    <Doughnut
-                                        labels={metadata[1].labels}
-                                        values={metadata[1].values}
-                                        colors={metadata[1].colors}
-                                        hovercolors={metadata[1].hovercolors}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                        {/*The bottom part of the right part */}
-                        <div className="h-107 w-full grid grid-cols-3 gap-4 p-5">
-                            {/*Top Countries */}
-                            <div className="rounded-xl flex flex-col border-2 border-gray-400">
-                                <div className="h-17 w-full flex items-center border-b-2 border-gray-300 px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Top Countries</p>
-                                </div>
-                            </div>
-                             {/*Top Spenders */}
-                            <div className="rounded-xl flex flex-col border-2 border-gray-400">
-                                 <div className="h-17 w-full flex items-center border-b-2 border-gray-300 px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Top Spenders</p>
-                                </div>
-                            </div>
-                             {/*Top Earners */}
-                            <div className="rounded-xl flex flex-col border-2 border-gray-400">
-                                 <div className="h-17 w-full flex items-center border-b-2 border-gray-300 px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Top Earners</p>
                                 </div>
                             </div>
                         </div>
