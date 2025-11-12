@@ -19,6 +19,7 @@ export interface ICoin extends Document {
     freeze: string | null;
   };
   status: "draft" | "active" | "locked" | "archived";
+  performance : string[] | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -47,6 +48,7 @@ const CoinSchema = new Schema({
   },
 
   status: { type: String, enum: ["draft", "active", "locked", "archived"], default: "draft" },
+  performance: { type: [String], default: null },
   createdAt: { type: Date, default: () => new Date() },
   updatedAt: { type: Date, default: () => new Date() },
 });

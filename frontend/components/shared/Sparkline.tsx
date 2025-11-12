@@ -10,23 +10,73 @@ import {
     Tooltip,
     Filler,
 } from "chart.js";
+import { getSparklineData } from "@/lib/database/actions/coin.actions";
 
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Filler);
 
-export default function Sparkline({initialData}:{initialData:any}) {
-    const [data, setdata] = useState<(number | null)[]>(initialData);
+export default function Sparkline({ coinId }: { coinId: string }) {
+
+    const [data, setData] = useState<(number | null)[]>([0]);
+    const [availableData, setAvailableData] = useState<string[] | null>([]);
 
     useEffect(() => {
-        const id = setInterval(() => {
-            const next = 145 + Math.random() * 0.1;
-            setdata(prev => [...prev.slice(-80), next]);
-        }, 2000);
+        async function getData() {
+            const res = await getSparklineData({ coinId, availableData: availableData })
 
-        return () => clearInterval(id);
+            setAvailableData((prev) => {
+                const ids = res.map((tx: any) => tx._id.toString());
+                return prev ? [...prev, ...ids] : ids;
+            });
+
+            // add to the start not the end
+            for (let i = 0; i < res.length; i++) {
+                const next = Number(res[i].amount);
+                setData(prev => [...prev.slice(-100), next]);
+            }
+        }
+
+        if (data.length === 1) {
+            getData();
+        }
     }, []);
 
+    // run this useEffect every 30 seconds to fetch new data points
+    useEffect(() => {
+        const interval = setInterval(() => {
+            async function getData() {
+                const res = await getSparklineData({ coinId: coinId, availableData })
+
+                if (!res || res.length === 0) {
+                    setData(prev => [...prev, 0]);
+                    return;
+                }
+
+                const ids = res.map((tx: any) => tx._id.toString());
+
+                setAvailableData((prev) => {
+                    if (prev) {
+                        // only add the ones that don't exist in availableData
+                        const next = [...prev, ...ids.filter((id:string) => !prev.includes(id))];
+                        return next;
+                    } else {
+                        return ids;
+                    }
+                });
+
+                for (let i = 0; i < res.length; i++) {
+                    const next = Number(res[i].amount);
+                    setData(prev => [...prev.slice(-100), next]);
+                }
+            }
+
+            getData();
+        }, 6000000);
+
+        return () => clearInterval(interval);
+    }, [availableData, data]);
+
     const isUp = (data[data.length - 1] ?? 0) >= (data[0] ?? 0);
-    
+
     //sparkline color
     const lineUpColor = "#22C55E";
     const lineDownColor = "#EF4444";
@@ -51,10 +101,10 @@ export default function Sparkline({initialData}:{initialData:any}) {
                             spanGaps: false,
                             fill: true,
                             backgroundColor: (ctx) => {
-                                const {chart} = ctx;
-                                const {ctx: c, chartArea} = chart;
+                                const { chart } = ctx;
+                                const { ctx: c, chartArea } = chart;
                                 if (!chartArea) return downFillerColor;
-                                const {top, bottom} = chartArea;
+                                const { top, bottom } = chartArea;
                                 const gradientColor = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
                                 gradientColor.addColorStop(0, topFillerColor);
                                 gradientColor.addColorStop(1, downFillerColor);
@@ -66,8 +116,8 @@ export default function Sparkline({initialData}:{initialData:any}) {
                 options={{
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {legend: {display: false}, tooltip: {enabled: false}, filler: {propagate: false}},
-                    scales: {x: {display:true}, y: {display:true}},
+                    plugins: { legend: { display: false }, tooltip: { enabled: false }, filler: { propagate: false } },
+                    scales: { x: { display: true }, y: { display: true } },
                     animation: false,
                 }}
             />

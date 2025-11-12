@@ -11,7 +11,7 @@ const rubikFont = Rubik({
 })
 
 type TransactionProps = {
-    tx: Transaction;
+    tx: any;
     trigger: React.ReactNode;
 };
 
@@ -25,10 +25,25 @@ function formatDate(d: Date) {
     const month = d.toLocaleString("en-US", { month: "short" });
     const day = d.getDate();
     const year = d.getFullYear();
-    return `${month} ${day},${year}`;
+    
+    const suffix = (day: number) => {
+        if (day >= 11 && day <= 13) {
+            return "th";
+        }
+        const lastDigit = day % 10;
+        if (lastDigit === 1) {
+            return "st";
+        } else if (lastDigit === 2) {
+            return "nd";
+        } else if (lastDigit === 3) {
+            return "rd";
+        }
+        return "th";
+    };
+    return `${month} ${day}${suffix(day)}, ${year}`;
 }
 
-const TransactionSum: React.FC<TransactionProps> = ({tx, trigger}) => {
+const TransactionSum: React.FC<TransactionProps> = ({tx, trigger} : TransactionProps) => {
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -46,11 +61,11 @@ const TransactionSum: React.FC<TransactionProps> = ({tx, trigger}) => {
                 <div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Name of Coin:</p>
-                        <div className="h-[50px] bg-[#E6E6EF] rounded-lg flex items-center pl-3 text-[25px]">{tx.name ?? ""}</div>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-lg flex items-center pl-3 text-[25px]">{tx.CoinId.name ?? ""}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Symbol of Coin:</p>
-                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[25px]">{tx.symbol}</div>
+                        <div className="h-[50px] bg-[#E6E6EF] rounded-xl flex items-center pl-3 text-[25px]">{tx.CoinId.symbol}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Number of Tokens:</p>

@@ -18,6 +18,7 @@ import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
 import CoinDialog from "@/components/shared/CoinDialog";
 import TransactionSum from "@/components/shared/TransactionSum";
 import TransactionPanel from "@/components/shared/TransactionPanel";
+import { createDummyTransaction } from "@/lib/database/actions/transaction.actions";
 
 const rubikFont = Rubik({
   subsets: ["latin"],
@@ -81,6 +82,10 @@ const Page = () => {
     soundElement.play().catch(() => {});
   }
 
+  const createTransaction = async () => {
+    await createDummyTransaction()
+  }
+
   return (
     // the laptop screen
     <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
@@ -142,7 +147,7 @@ const Page = () => {
             {/* the bottom part of the middle part */}
             <div className="h-175 w-full bg-white flex justify-center items-center border-t-2 border-gray-300">
               <div className="h-160 w-420 bg-white rounded-md p-4 flex justify-center items-center">
-                <Sparkline initialData={[145.02, 145.06, 145.12, 145.03, 145.20]} />
+                <Sparkline coinId={coins[0]?._id} />
               </div>
             </div>
           </div>
@@ -154,7 +159,7 @@ const Page = () => {
                 <p className="text-[35px] font-bold text-black hover:font-bold">Transactions</p>
                 <div className="ml-auto h-14 w-14 rounded-sm">
                   <audio ref={bellSound} src="/bell.mp3" preload="auto"/>
-                  <img src="/bell.svg" alt="icon" className="h-full w-full" />
+                  <img onClick={createTransaction} src="/bell.svg" alt="icon" className="h-full w-full" />
                 </div>
               </div>
               {/*the transaction time and value */}

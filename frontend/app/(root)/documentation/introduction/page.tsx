@@ -36,21 +36,21 @@ const page = () => {
                     <div className="h-full w-320 flex flex-col gap-10">
                          {/* the Title */}
                         <div className="h-30 w-280 ml-20 mt-20 flex items-center">
-                            <p className="text-[60px] font-bold text-black">Welcome to Pylix Documentation</p>
+                            <p className="text-[50px] font-bold text-black">Welcome to Pylix Documentation</p>
                         </div>
                          {/* the introduction body */}
                         <div className="h-250 w-280 ml-20">
-                            <p className="text-[40px] font-normal text-black">Our platform is designed to help game developers integrate</p>
-                            <p className="text-[40px] font-normal text-black">cryptocurrency rewards directly into their games, 
+                            <p className="text-[35px] font-normal text-black">Our platform is designed to help game developers integrate</p>
+                            <p className="text-[35px] font-normal text-black">cryptocurrency rewards directly into their games, 
                                 transforming traditional in-game achievement into valuable digital assets.</p>
-                            <div className="h-15 w-15"></div>
-                            <p className="text-[40px] font-bold text-black">This documentation will guide you through:</p>
+                            <div className="h-20 w-15"></div>
+                            <p className="text-[45px] font-bold text-black">This documentation will guide you through:</p>
                             <div className="h-10 w-10"></div>
-                            <p className="text-[40px] font-normal text-black">1- How the platform works and the underlying blockchain infrastructure.</p>
-                            <p className="text-[40px] font-normal text-black">2- Steps to register and configure a game token.</p>
-                            <p className="text-[40px] font-normal text-black">3- APIs and SDKs for seamless game integration.</p>
-                            <p className="text-[40px] font-normal text-black">4- Security and compliance consideration.</p>
-                            <p className="text-[40px] font-normal text-black">5- Best practices for creating engaging tokenized economies.</p>
+                            <p className="text-[35px] font-normal text-black">1- How the platform works and the underlying blockchain infrastructure.</p>
+                            <p className="text-[35px] font-normal text-black">2- Steps to register and configure a game token.</p>
+                            <p className="text-[35px] font-normal text-black">3- APIs and SDKs for seamless game integration.</p>
+                            <p className="text-[35px] font-normal text-black">4- Security and compliance consideration.</p>
+                            <p className="text-[35px] font-normal text-black">5- Best practices for creating engaging tokenized economies.</p>
                         </div>
                     </div>
                 </div>
