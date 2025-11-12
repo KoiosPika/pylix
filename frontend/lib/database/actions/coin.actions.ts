@@ -2,6 +2,9 @@
 
 import { connectToDatabase } from "..";
 import Coin from "../models/coin.model";
+import Transaction from "../models/transaction.model";
+import { startOfDay } from "date-fns";
+import { toZonedTime, fromZonedTime } from "date-fns-tz";
 
 type MintResponse = {
     companyId: string;
@@ -24,7 +27,7 @@ export async function createNewCoin(newCoinData: MintResponse) {
         symbol: newCoinData.symbol,
         decimals: newCoinData.decimals,
         initialSupply: newCoinData.supply,
-        currentSupply: newCoinData.supply,
+        currentSupply: "0",
         mintAddress: newCoinData.mintAddress,
         metadataUri: newCoinData.metadataUri,
         treasuryPubkey: newCoinData.treasuryPubkey,
@@ -61,4 +64,39 @@ export async function getRecipientAddress() {
 
     const recipient = { address: recipientAddress };
     return JSON.parse(JSON.stringify(recipient));
+}
+
+export async function getMintingAuthorityAddress() {
+    const mintingAddress = process.env.MINTING_AUTHORITY;
+    if (!mintingAddress) {
+        throw new Error("Minting authority address is not defined");
+    }
+
+    const minting = { address: mintingAddress };
+    return JSON.parse(JSON.stringify(minting));
+}
+
+export async function getSparklineData({coinId, availableData}: {coinId: string, availableData?: string[] | null}) {
+    await connectToDatabase();
+
+    // since the new day started
+
+    const tz = 'America/Los_Angeles';
+    const now = new Date();
+    const nowInLA = toZonedTime(now, tz);
+    const laMidnight = startOfDay(nowInLA);
+    const startOfTodayLA = fromZonedTime(laMidnight, tz); // UTC Date
+
+    const data = await Transaction
+        .find({ CoinId: coinId, createdAt: { $gte: startOfTodayLA } })
+        .sort({ createdAt: 1 });
+
+    // only return data points not already available on client
+
+    if (availableData && availableData.length > 0) {
+        const filteredData = data.filter(tx => !availableData.includes(tx._id.toString()));
+        return JSON.parse(JSON.stringify(filteredData));
+    }
+
+    return JSON.parse(JSON.stringify(data));
 }

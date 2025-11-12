@@ -44,7 +44,7 @@ const page = () => {
                             {/* the left side of the right part */}
                             <div className="h-full w-320 flex flex-col">
                                 {/* the whole box for title and body */}
-                                <div className="h-140 w-320 border-b-2 border-gray-300">
+                                <div className="h-120 w-320 border-b-2 border-gray-300">
                                     {/* the Title */}
                                     <div className="h-30 w-280 ml-20 mt-20 flex items-center">
                                         <p className="text-[40px] font-bold text-black">Charges</p>
@@ -85,75 +85,54 @@ const page = () => {
                                     </div>
                                     <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
                                         <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">balance_transaction</p>
-                                            <p className="text-[30px] font-normal text-black">nullable string</p>
+                                            <p className="text-[30px] font-bold text-black">signature</p>
+                                            <p className="text-[30px] font-normal text-black">string</p>
                                         </div>
                                         <div>
-                                            <p className="text-[30px] font-normal text-black">ID of the balance transaction that describes the impact
-                                                of this charge on your account balance.</p>
+                                            <p className="text-[30px] font-normal text-black">Digital signature for the transaction.</p>
                                         </div>
                                     </div>
                                     <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
                                         <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">billing_details</p>
-                                            <p className="text-[30px] font-normal text-black">object</p>
+                                            <p className="text-[30px] font-bold text-black">userWallet</p>
+                                            <p className="text-[30px] font-normal text-black">string</p>
                                         </div>
                                         <div>
-                                            <p className="text-[30px] font-normal text-black">Billing information associated with the payment method at the
-                                                time of the transaction.</p>
+                                            <p className="text-[30px] font-normal text-black">Wallet address of the user making the payment.</p>
                                         </div>
                                     </div>
                                     <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
                                         <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">currency</p>
-                                            <p className="text-[30px] font-normal text-black">enum</p>
+                                            <p className="text-[30px] font-bold text-black">idempotencyKey</p>
+                                            <p className="text-[30px] font-normal text-black">string</p>
                                         </div>
                                         <div>
-                                            <p className="text-[30px] font-normal text-black">Three-letter ISO currency code, in lowercase. Must be a supported currency.</p>
+                                            <p className="text-[30px] font-normal text-black">A unique key used to identify the transaction and prevent duplicate charges.</p>
                                         </div>
                                     </div>
                                     <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
                                         <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">customer</p>
-                                            <p className="text-[30px] font-normal text-black">nullable string</p>
+                                            <p className="text-[30px] font-bold text-black">createdAt</p>
+                                            <p className="text-[30px] font-normal text-black">Date</p>
                                         </div>
                                         <div>
-                                            <p className="text-[30px] font-normal text-black">ID of the customer this charge is for if one exists.</p>
+                                            <p className="text-[30px] font-normal text-black">Timestamp indicating when the transaction was created.</p>
                                         </div>
                                     </div>
                                     <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
                                         <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">disputed</p>
-                                            <p className="text-[30px] font-normal text-black">boolean</p>
+                                            <p className="text-[30px] font-bold text-black">UpdatedAt</p>
+                                            <p className="text-[30px] font-normal text-black">Date</p>
                                         </div>
                                         <div>
-                                            <p className="text-[30px] font-normal text-black">Whether the charge has been disputed.</p>
-                                        </div>
-                                    </div>
-                                    <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
-                                        <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">payment_intent</p>
-                                            <p className="text-[30px] font-normal text-black">nullable string</p>
-                                        </div>
-                                        <div>
-                                            <p className="text-[30px] font-normal text-black">ID of the PaymentIntent associated with this charge.</p>
-                                        </div>
-                                    </div>
-                                    <div className="h-50 w-280 ml-20 flex flex-col justify-center border-b-2 border-gray-300">
-                                        <div className="flex flex-row gap-4">
-                                            <p className="text-[30px] font-bold text-black">refunded</p>
-                                            <p className="text-[30px] font-normal text-black">boolean</p>
-                                        </div>
-                                        <div>
-                                            <p className="text-[30px] font-normal text-black">Whether the charge has been fully refunded. If the charge is only
-                                                partially refunded, this attribute will still be false.</p>
+                                            <p className="text-[30px] font-normal text-black">Timestamp indicating when the transaction was last updated.</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             {/* the right side of the right part */}
                             <div className="flex flex-col">
-                                <div className="h-140 w-270 rounded-tr-[60px] border-b-2 border-gray-300 flex justify-center items-center">
+                                <div className="h-120 w-270 rounded-tr-[60px] border-b-2 border-gray-300 flex justify-center items-center">
                                     {/* End points box */}
                                     <EndPoints />
                                 </div>

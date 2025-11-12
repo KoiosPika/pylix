@@ -1,10 +1,10 @@
 "use client";
 
 import { Rubik } from "next/font/google"
-import React, { useEffect, useRef, useState } from "react";
+import React, { use, useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
-import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
+import { getCoinsByCompanyId, getMintingAuthorityAddress } from "@/lib/database/actions/coin.actions";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { ICompany } from "@/lib/database/models/company.model";
@@ -25,6 +25,7 @@ export default function SettingsPage() {
     const [tab, setTab] = useState("account")
     const inputRef = useRef<HTMLInputElement | null>(null);
 
+    const [mintingAddress, setMintingAddress] = useState("")
     const [editAccountMode, setEditAccountMode] = useState(false)
     const [coins, setCoins] = useState([])
     const [loading, setLoading] = useState(false)
@@ -78,6 +79,16 @@ export default function SettingsPage() {
             fetchCoins();
         }
     }, [company]);
+
+    useEffect(() => {
+        async function getAddress() {
+            const mintingAuthority = await getMintingAuthorityAddress();
+            console.log("MINTING AUTHORITY: ", mintingAuthority);
+            setMintingAddress(mintingAuthority.address);
+        }
+
+        getAddress();
+    }, []);
 
     if (session.status === 'loading') {
         return (
@@ -227,9 +238,12 @@ export default function SettingsPage() {
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.name}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.symbol}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.currentSupply}</td>
-                                            <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                            {(coin && coin.authorities.mint == mintingAddress) && <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
                                                 <TransferOwnershipDialog coinId={coin._id} />
-                                            </td>
+                                            </td>}
+                                            {(coin && coin.authorities.mint !== mintingAddress) && <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
+                                                <div className={`h-20 w-80 text-[28px] font-bold text-red-300 border-4 border-red-300 rounded-2xl bg-white flex justify-center items-center`}>Transfer Ownership</div>
+                                            </td>}
                                         </tr>
                                         <tr className=" h-[10px]"></tr>
                                     </>))}

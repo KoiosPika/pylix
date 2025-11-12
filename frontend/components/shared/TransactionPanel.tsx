@@ -1,12 +1,11 @@
 "use client";
 
-import React from 'react'
-import { transactions, type Transaction } from "@/lib/abc";
+import React, { useState } from 'react'
 import { Fragment, useMemo, useRef, useEffect } from "react";
-import { ScrollArea } from '@radix-ui/react-scroll-area';
-import { ScrollBar } from '../ui/scroll-area';
 import TransactionSum from './TransactionSum';
 import { Rubik } from 'next/font/google';
+import { getCompanyTransactions } from '@/lib/database/actions/transaction.actions';
+import { Transaction } from '@/lib/abc';
 
 const rubikFont = Rubik({
     subsets: ["latin"],
@@ -48,27 +47,49 @@ function groupByDate(rows: Transaction[]) {
 
 // For choosing the color of the line seperating the CoinSymbol and WalletID
 function lineSeparator(amount: number) {
-    return amount <= 20000
+    return amount <= 1000
         ? "from-blue-500 to-green-300"
-        : amount <= 30000
+        : amount <= 5000
             ? "from-red-600 to-orange-200"
-            : amount <= 40000
+            : amount <= 10000
                 ? "from-pink-500 to-yellow-200"
                 : "from-orange-950 to-gray-400";
 }
 
-type props = {onNewTransaction?: () => void};
+type props = { onNewTransaction?: () => void };
 
-const TransactionPanel = ({onNewTransaction}:props) => {
-    const groups = useMemo(() => groupByDate(transactions as Transaction[]), [transactions]);
-
+const TransactionPanel = ({ onNewTransaction }: props) => {
+    const [transactions, setTransactions] = useState<Transaction[]>([]);
     const previousCount = useRef<number>(0);
+
+
     useEffect(() => {
-        const count = (transactions as Transaction[]).length;
-        if(previousCount.current && count > previousCount.current) 
-        {onNewTransaction?.();}
+        let cancelled = false;
+
+        (async () => {
+            const res = await getCompanyTransactions("68f5f4c35872994f1c12f124");
+
+            console.log("TRANSACTIONS FETCHED: ", res);
+            if (!cancelled) setTransactions(res);
+        })();
+
+        return () => { cancelled = true; };
+    }, []);
+
+    // derive groups from transactions (no extra state needed)
+    const groups = useMemo(
+        () => groupByDate(transactions),
+        [transactions]
+    );
+
+    // if you want to detect newly added transactions:
+    useEffect(() => {
+        const count = transactions.length;
+        if (previousCount.current && count > previousCount.current) {
+            onNewTransaction?.();
+        }
         previousCount.current = count;
-    }, [transactions, onNewTransaction])
+    }, [transactions, onNewTransaction]);
 
     return (
         <div className={`${rubikFont.className}`}>
@@ -81,7 +102,7 @@ const TransactionPanel = ({onNewTransaction}:props) => {
                             <p className="text-[24px] font-bold text-gray-500">{headingDate}</p>
                         </div>
 
-                        {items.map((tx, idx) => (
+                        {items.map((tx:any, idx) => (
                             <TransactionSum
                                 key={`${groupkey}-${idx}-${tx.symbol}-${tx.userWallet}`}
                                 tx={tx}
@@ -90,7 +111,7 @@ const TransactionPanel = ({onNewTransaction}:props) => {
                                         type='button'
                                         className="h-21 w-full flex flex-row justify-between items-center hover:bg-gray-200 cursor-pointer"
                                     >
-                                        <p className="text-[27px] w-[90px] font-bold text-black ml-20">{tx.symbol}</p>
+                                        <p className="text-[27px] w-[90px] font-bold text-black ml-20">${(tx.CoinId.symbol).slice(0,5)}</p>
                                         <div className={`h-[50px] w-[5px] bg-gradient-to-b ${lineSeparator(Number(tx.amount))} rounded-sm`}></div>
                                         <div className="h-[50px] w-[180px] flex justify-center flex-col mr-15">
                                             <p className="text-[18px] font-normal text-black">{Number(tx.amount).toLocaleString()} Tokens</p>

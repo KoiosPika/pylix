@@ -33,12 +33,6 @@ export default function DocBar() {
                 <p className="text-[30px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Transactions</p>
             </Link>
             {/* Responses */}
-            <Link
-                href="/documentation/fourth"
-                className={`flex flex-row items-center gap-6 w-[250px] px-2 py-3 rounded-lg transition 
-                ${isActive("/documentation/fourth") ? "bg-gray-300" : "hover:bg-gray-200"}`}>
-                <p className="text-[30px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Functions</p>
-            </Link>
         </div>
     )
 }
