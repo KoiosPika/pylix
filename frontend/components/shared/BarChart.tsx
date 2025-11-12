@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import {Bar} from "react-chartjs-2";
+import { Bar } from "react-chartjs-2";
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -8,35 +8,55 @@ import {
     BarElement,
     Tooltip,
     Legend,
+    ChartOptions,
 } from "chart.js";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 type BarChartProps = {
-    title: string;
     labels: string[];
-    values: number[];
-    colors: string[];
-    borderColors: string[];
-    hovercolors: string[];
+    allocated: number[];
+    distributed: number[];
+    allocatedColors?: string[];
+    distributedColors?: string[];
+    allocatedTitle: string;
+    distributedTitle: string;
+    stacked?: boolean;
 };
 
-const BarChart = ({title, labels, values, colors, borderColors, hovercolors} :BarChartProps) => {
+export default function BarChart({ labels, allocated, distributed, allocatedColors, distributedColors, allocatedTitle = "Allocated", distributedTitle = "Distributed", stacked = true }: BarChartProps) {
     const data = {
         labels,
-        datasets: [{
-            label: title,
-            data: values,
-            backgroundColor: colors,
-            borderColors,
-            hoverBackgroundColor: hovercolors,
-            borderWidth:1
-        }]
+        datasets: [
+            {
+                label: allocatedTitle,
+                data: allocated,
+                backgroundColor: allocatedColors ?? ["#02399B", "#0C5E21", "#ABAA39", "#7A4780", "#0D6E6C"],
+                borderWidth: 1
+            },
+            {
+                label: distributedTitle,
+                data: distributed,
+                backgroundColor: distributedColors ?? ["#6391F5", "#9AE3A9", "#F4FCA9", "#FCAEFB", "#75FFF6"],
+                borderWidth: 1
+            },
+        ]
     };
 
-    return(
-        <Bar data={data}/>
+    const options: ChartOptions<"bar"> = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: "top", labels: { usePointStyle: true, boxWidth: 10, boxHeight: 10, padding: 12 } },
+            tooltip: { mode: "index", intersect: false },
+        },
+        scales: {
+            x: { stacked },
+            y: { stacked, beginAtZero: true },
+        }
+    };
+
+    return (
+        <Bar data={data} options={options} />
     );
 };
-
-export default BarChart;
