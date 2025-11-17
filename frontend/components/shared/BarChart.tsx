@@ -9,6 +9,7 @@ import {
     Tooltip,
     Legend,
     ChartOptions,
+    ActiveElement,
 } from "chart.js";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
@@ -22,9 +23,10 @@ type BarChartProps = {
     allocatedTitle: string;
     distributedTitle: string;
     stacked?: boolean;
+    onBarClick: (index: number) => void;
 };
 
-export default function BarChart({ labels, allocated, distributed, allocatedColors, distributedColors, allocatedTitle = "Allocated", distributedTitle = "Distributed", stacked = true }: BarChartProps) {
+export default function BarChart({ labels, allocated, distributed, allocatedColors, distributedColors, allocatedTitle = "Allocated", distributedTitle = "Distributed", stacked = true, onBarClick}: BarChartProps) {
     const data = {
         labels,
         datasets: [
@@ -53,10 +55,15 @@ export default function BarChart({ labels, allocated, distributed, allocatedColo
         scales: {
             x: { stacked },
             y: { stacked, beginAtZero: true },
+        },
+        onClick: (_event, elements: ActiveElement[], _chart) => {
+            if (!elements) return;
+            const index = elements[0].index;
+            onBarClick(index)
         }
     };
 
     return (
-        <Bar data={data} options={options} />
+        <Bar data={data} options={options}/>
     );
 };
