@@ -38,6 +38,8 @@ const page = () => {
     const [company, setCompany] = useState<ICompany | null>(null);
     const [coins, setCoins] = useState<any[]>([]);
     const [weekData, setWeekData] = useState<any>([]);
+    const [selectedCoinIndex, setSelectedCoinIndex] = useState(0);
+    const [pieChart, setPieChart] = useState({ allocated: 0, distributed: 0 })
 
     const bellSound = useRef<HTMLAudioElement>(null);
 
@@ -73,7 +75,7 @@ const page = () => {
                 console.log(data)
                 for (const key in data) {
                     if (data.hasOwnProperty(key)) {
-                        setWeekData((prev:any) => [...prev, data[key].length])
+                        setWeekData((prev: any) => [...prev, data[key].length])
                     }
                 }
             }
@@ -110,6 +112,31 @@ const page = () => {
     const labels = coins.map((coin) => `$${coin.symbol}`)
     const allocated = coins.map((coin) => Number(coin.initialSupply))
     const distributed = coins.map((coin) => Number(coin.initialSupply) - Number(coin.currentSupply))
+
+    {/* Get the coin at the specific index*/ }
+    let selectedCoin = coins[selectedCoinIndex] ?? null
+    let selectedCoinSymbol = selectedCoin?.symbol || ""
+
+    {/* Map each coin in a DoughnutChart*/ }
+    const pieLabels = ["Allocated", "Distributed"]
+
+    const handleCoinChange = (index:number) => {
+        setSelectedCoinIndex(index);
+
+        selectedCoin = coins[selectedCoinIndex];
+        selectedCoinSymbol = selectedCoin?.symbol
+
+        console.log("Here:", selectedCoin)
+
+        setPieChart({ allocated: Number(selectedCoin.initialSupply), distributed: Number(selectedCoin.initialSupply) - Number(selectedCoin.currentSupply) })
+        // setPieChart({ allocated: 30000, distributed: 35000 })
+    }
+    console.log(selectedCoin)
+
+    // const pieValues = [selectedCoinAllocated, selectedCoinDistributed]
+    const pieColors = ["#0011E7", "#01E9EA"]
+    const piehoverColors = ["#3F4CED", "40EEEF"]
+
 
     return (
         <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
@@ -157,13 +184,14 @@ const page = () => {
                                         allocated={allocated}
                                         distributed={distributed}
                                         allocatedTitle={"Allocated"}
-                                        distributedTitle={"Distributed"} />
+                                        distributedTitle={"Distributed"}
+                                        onBarClick={(index) => handleCoinChange(index)} />
                                 </div>
                             </div>
                             {/*The right part */}
                             <div className="h-120 w-155 rounded-xl flex flex-col items-center justify-center bg-white gap-7">
                                 <div className="relative aspect-video flex justify-center">
-                                    <video className="h-79 w-full" src="/bitcoin.mp4" loop autoPlay={true} muted preload="metadata" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey', height: 400, width: 470, borderRadius: "10%"}} />
+                                    <video className="h-79 w-full" src="/bitcoin.mp4" loop autoPlay={true} muted preload="metadata" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey', height: 400, width: 470, borderRadius: "10%" }} />
                                 </div>
                                 <div className="h-110 w-100 flex flex-col justify-center items-center gap-3 border-2 border-gray-400 rounded-xl">
                                     <div className="h-13 w-full flex justify-center px-3">
@@ -180,7 +208,7 @@ const page = () => {
                             {/*The right part */}
                             <div className="h-150 w-380 border-2 border-gray-400 rounded-xl flex flex-col gap-3 bg-white">
                                 <div className="h-13 w-full flex items-center px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Coins Performance</p>
+                                    <p className="text-[30px] font-normal text-gray-500">{selectedCoin ? `$${selectedCoin.symbol} Coin Performance` : "Coins Performance"}</p>
                                 </div>
                                 <div className="h-120 w-full flex justify-center items-center">
                                     <PerformanceLine
@@ -190,14 +218,14 @@ const page = () => {
                             {/*The left part */}
                             <div className="h-150 w-155 bg-white border-2 border-gray-400 rounded-xl flex flex-col gap-7">
                                 <div className="h-20 w-full flex items-center px-3">
-                                    <p className="text-[30px] font-normal text-gray-500">Coins</p>
+                                    <p className="text-[30px] font-normal text-gray-500">{selectedCoin ? `$${selectedCoin.symbol} Coin Allocation` : "Coins"}</p>
                                 </div>
                                 <div className="h-100 w-full flex justify-center items-center">
                                     <Doughnut
-                                        labels={metadata[0].labels}
-                                        values={metadata[0].values}
-                                        colors={metadata[0].colors}
-                                        hovercolors={metadata[0].hovercolors}
+                                        labels={pieLabels}
+                                        values={[pieChart['allocated'], pieChart['distributed']]}
+                                        colors={pieColors}
+                                        hovercolors={piehoverColors}
                                     />
                                 </div>
                             </div>
