@@ -29,7 +29,11 @@ interface MintResponse {
     txSigMint: string;
 }
 
-const CreateCoinDialog = () => {
+interface CreateCoinDialogProps {
+    onCoinCreated?: () => void;
+}
+
+const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
 
     const [newCoinData, setNewCoinData] = useState({ name: "", symbol: "", supply: "" })
     const [loading, setLoading] = useState(false)
@@ -105,6 +109,8 @@ const CreateCoinDialog = () => {
                 });
 
                 setStatus("success");
+
+                handleCreateCoin()
             } else {
                 console.error("Error creating coin:", data);
                 setStatus("error");
