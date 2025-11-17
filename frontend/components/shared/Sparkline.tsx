@@ -16,12 +16,17 @@ ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip,
 
 export default function Sparkline({ coinId }: { coinId: string }) {
 
-    const [data, setData] = useState<(number | null)[]>([0]);
+    const [data, setData] = useState<(number)[]>([0]);
     const [availableData, setAvailableData] = useState<string[] | null>([]);
 
     useEffect(() => {
         async function getData() {
             const res = await getSparklineData({ coinId, availableData: availableData })
+
+            if (!res || res.length === 0) {
+                setData(prev => [...prev, 0]);
+                return;
+            }
 
             setAvailableData((prev) => {
                 const ids = res.map((tx: any) => tx._id.toString());
@@ -70,7 +75,7 @@ export default function Sparkline({ coinId }: { coinId: string }) {
             }
 
             getData();
-        }, 6000000);
+        }, 60000);
 
         return () => clearInterval(interval);
     }, [availableData, data]);

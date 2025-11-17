@@ -42,6 +42,10 @@ export async function createDummyTransaction() {
     // random number between 10 and Number(coin?.initialSupply) * 0.01
     const transactionAmount = Math.floor(Math.random() * (Number(coin?.initialSupply) * 0.01 - 10 + 1)) + 10;
 
+    coin.currentSupply = (Number(coin.currentSupply) + transactionAmount).toString();
+    coin.initialSupply = (Number(coin.initialSupply) - transactionAmount).toString();
+    await coin.save();
+
     // combination of random letters and numbers of length 44
     const DummyWalletAddress = Array(44).fill(0).map(() => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -76,7 +80,7 @@ export async function getTransactionsLastWeek(companyId: string) {
 
     const MS_IN_DAY = 24 * 60 * 60 * 1000;
 
-    // preset keys 1..7
+    // [{ 1: [{CoinID: "", count: 1}, {CoinID: "", count: 2}], 2: [...], ..., 7: [...] }]
     const buckets: any = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
 
     transactions.forEach((tx: any) => {
@@ -89,9 +93,17 @@ export async function getTransactionsLastWeek(companyId: string) {
 
         const key = diffDays + 1; // 1..7
 
-        if (key >= 1 && key <= 7) {
-            buckets[key].push(tx);
+        // Check if CoinId already exists in the bucket
+        const existingCoinIndex = buckets[key].findIndex((item: any) => item.CoinId.toString() === tx.CoinId.toString());
+        if (existingCoinIndex !== -1) {
+            // Increment the count
+            buckets[key][existingCoinIndex].count += Number(tx.amount);
+        } else {
+            // Add new entry
+            buckets[key].push({ CoinId: tx.CoinId, count: Number(tx.amount) });
         }
+
+        console.log(buckets);
     });
 
     // buckets[1] = oldest; buckets[7] = newest

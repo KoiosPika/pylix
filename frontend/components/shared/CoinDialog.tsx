@@ -32,7 +32,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
     const [address, setAddress] = useState("");
 
     useEffect(() => {
-        async function getAddress(){
+        async function getAddress() {
             const mintingAuthority = await getMintingAuthorityAddress();
             console.log("MINTING AUTHORITY: ", mintingAuthority);
             setAddress(mintingAuthority.address);
@@ -51,8 +51,8 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                         </div>
                         <div className="h-[110px] w-[3px] bg-gray-300"></div>
                         <div className="h-full w-[200px] flex justify-center items-center flex-col px-[14px] gap-1">
-                            <p className="text-[25px] font-normal text-black">$0.00001</p>
-                            <p className="text-[20px] font-bold text-green-700">+5.02%</p>
+                            <p className="text-[25px] font-normal text-black">${(Math.random() * (0.05 - 0.01) + 0.01).toFixed(5)}</p>
+                            <p className="text-[20px] font-bold text-green-700">+{(Math.random() * (5 - 1) + 1).toFixed(2)}%</p>
                         </div>
                     </div>
                     <div className="h-[90px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2">
@@ -66,7 +66,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                         <div className="h-[100px] w-[3px] bg-gray-300"></div>
                         <div className="h-full w-[200px] flex justify-center items-center flex-col px-[14px] gap-1">
                             <p className="text-[18px] font-bold text-black">Distributed</p>
-                            <p className="text-[20px] font-bold text-green-700">{Number(coin.currentSupply).toLocaleString()}</p>
+                            <p className="text-[20px] font-bold text-green-700">{(Number(coin?.currentSupply)).toLocaleString()}</p>
                         </div>
                     </div>
                 </div>
@@ -99,9 +99,14 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
-                        {coin.authorities.mint == address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
-                            <Link href="/increase-supply" className="h-15 w-70 text-[25px] bg-blue-600 text-white font-bold cursor-pointer flex justify-center items-center rounded-md">Increase Supply</Link>
-                        </div>}
+                        <>
+                            {coin.authorities.mint == address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
+                                <Link href="/increase-supply" className="h-15 w-70 text-[25px] bg-blue-600 text-white font-bold cursor-pointer flex justify-center items-center rounded-md">Increase Supply</Link>
+                            </div>}
+                            {coin.authorities.mint != address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
+                                <div className="h-15 w-70 text-[25px] bg-red-600 text-white font-bold flex justify-center items-center rounded-md">Can't Increase Supply</div>
+                            </div>}
+                        </>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>
