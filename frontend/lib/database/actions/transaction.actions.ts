@@ -61,6 +61,44 @@ export async function createDummyTransaction() {
     return;
 }
 
+export async function getTransactionsLastWeek(companyId: string) {
+    await connectToDatabase();
+
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+
+    const transactions = await Transaction
+        .find({
+            CompanyId: companyId,
+            createdAt: { $gte: sevenDaysAgo }
+        })
+        .sort({ createdAt: 1 });
+
+    const MS_IN_DAY = 24 * 60 * 60 * 1000;
+
+    // preset keys 1..7
+    const buckets: any = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+
+    transactions.forEach((tx: any) => {
+
+        const createdAt = tx.createdAt instanceof Date ? tx.createdAt : new Date(tx.createdAt);
+
+        const diffDays = Math.floor(
+            (createdAt.getTime() - sevenDaysAgo.getTime()) / MS_IN_DAY
+        );
+
+        const key = diffDays + 1; // 1..7
+
+        if (key >= 1 && key <= 7) {
+            buckets[key].push(tx);
+        }
+    });
+
+    // buckets[1] = oldest; buckets[7] = newest
+    return JSON.parse(JSON.stringify(buckets));
+
+}
+
 // CompanyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
 //     CoinId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Coin" },
 //     userWallet: { type: String, required: true, index: true },

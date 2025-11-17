@@ -76,7 +76,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                     <DialogTitle className="h-15 w-full flex flex-col justify-center">
                         <p className="text-[40px] font-bold text-black">Coin Info</p>
                     </DialogTitle>
-                    <DialogClose className={`absolute right-3 top-3 text-bold text-white text-[25px] text-bold ${rubikFont.className}`}>
+                    <DialogClose className={`absolute right-3 top-3 text-bold text-black text-[25px] text-bold ${rubikFont.className}`}>
                         X
                     </DialogClose>
                 </DialogHeader>

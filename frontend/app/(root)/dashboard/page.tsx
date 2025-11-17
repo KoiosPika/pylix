@@ -86,6 +86,15 @@ const Page = () => {
     await createDummyTransaction()
   }
 
+  const handleNewCoinCreated = () => {
+    if (!company?._id) return
+
+    (async () => {
+      const CoinsData = await getCoinsByCompanyId(company._id)
+      setCoins(CoinsData)
+    })()
+  }
+
   return (
     // the laptop screen
     <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
@@ -129,7 +138,7 @@ const Page = () => {
               </div>
               {/* the left part where the search bar is */}
               <div className="h-30 w-126 ml-auto flex justify-center items-center flex-row gap-7 px-10">
-                <CreateCoinDialog />
+                <CreateCoinDialog onCoinCreated={handleNewCoinCreated}/>
               </div>
             </div>
             {/* the middle part where all the games are listed horizantely */}

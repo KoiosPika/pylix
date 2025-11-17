@@ -1,9 +1,29 @@
+"use client";
+
 import { Rubik } from "next/font/google"
 import Sidebar from "@/components/shared/Sidebar";
 import Doughnut from "@/components/shared/Doughnut"
 import metadata from "../../../metadata.json"
 import BarChart from "@/components/shared/BarChart";
+import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
+import CoinDialog from "@/components/shared/CoinDialog";
+import { ICoin } from '@/lib/database/models/coin.model';
+import Sparkline from "@/components/shared/Sparkline";
+import SessionChecker from "@/components/shared/SessionChecker";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useRef, useEffect, useState } from "react";
+import Company, { ICompany } from "@/lib/database/models/company.model";
+import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
+import Link from "next/link";
+import { handleSignOut } from "../page";
+import Image from "next/image";
+import { getCoinsByCompanyId } from "@/lib/database/actions/coin.actions";
+import TransactionSum from "@/components/shared/TransactionSum";
+import TransactionPanel from "@/components/shared/TransactionPanel";
+import { createDummyTransaction, getTransactionsLastWeek } from "@/lib/database/actions/transaction.actions";
 import PerformanceLine from "@/components/shared/PerformanceLine";
+
 
 const rubikFont = Rubik({
     subsets: ["latin"],
@@ -11,6 +31,86 @@ const rubikFont = Rubik({
 })
 
 const page = () => {
+
+    const session = useSession();
+    const router = useRouter();
+
+    const [company, setCompany] = useState<ICompany | null>(null);
+    const [coins, setCoins] = useState<any[]>([]);
+    const [weekData, setWeekData] = useState<any>([]);
+
+    const bellSound = useRef<HTMLAudioElement>(null);
+
+    useEffect(() => {
+        if (session.status === 'unauthenticated') {
+            router.replace('/log-in');
+        }
+    }, [session.status, router]);
+
+    useEffect(() => {
+        if (session.status === 'authenticated') {
+            const sessionEmail = (session.data?.user?.email ?? '') as string;
+
+            async function fetchCompany() {
+                const company = await getCompanyByEmail(sessionEmail);
+                console.log('Fetched company:', company);
+                setCompany(company);
+            }
+
+            fetchCompany();
+        }
+    }, [session.status, session.data?.user?.email]);
+
+    useEffect(() => {
+        if (company) {
+            async function fetchCoins() {
+                const coinsData = await getCoinsByCompanyId(company?._id || '');
+                setCoins(coinsData);
+            }
+
+            async function fetchWeekData() {
+                const data = await getTransactionsLastWeek(company?._id || '');
+                console.log(data)
+                for (const key in data) {
+                    if (data.hasOwnProperty(key)) {
+                        setWeekData((prev:any) => [...prev, data[key].length])
+                    }
+                }
+            }
+
+            fetchCoins();
+            fetchWeekData();
+        }
+    }, [company]);
+
+    if (session.status === 'loading') {
+        return (
+            <div className='flex w-full justify-center items-center h-screen'>
+                <p className='text-xl font-semibold'>Loading...</p>
+            </div>
+        );
+    }
+
+    const trackNewTransactions = () => {
+        const soundElement = bellSound.current;
+        if (!soundElement) return;
+        soundElement.pause();
+        soundElement.currentTime = 0;
+        soundElement.play().catch(() => { });
+    }
+
+    const createTransaction = async () => {
+        await createDummyTransaction()
+    }
+
+    {/* get how many coins we have */ }
+    const coinCount = coins.length
+
+    {/* Map the coin information to the barchart */ }
+    const labels = coins.map((coin) => `$${coin.symbol}`)
+    const allocated = coins.map((coin) => Number(coin.initialSupply))
+    const distributed = coins.map((coin) => Number(coin.initialSupply) - Number(coin.currentSupply))
+
     return (
         <div className={`h-screen w-screen flex justify-center items-center bg-[#d7d7ce] ${rubikFont.className}`}>
             {/* the box in the middle of big screen */}
@@ -20,17 +120,19 @@ const page = () => {
                     {/* the left part of the white box */}
                     <div className="h-full w-116 flex flex-col border-r-2 border-gray-300">
                         {/* the logo and app name part */}
-                        <div className="h-55 w-full flex justify-center items-center flex-row gap-6">
+                        <Link href={'/'} className="h-55 w-full flex justify-center items-center flex-row gap-6">
                             <div className="h-25 w-25 rounded-full">
                                 <img src="/logo.jpg" alt="icon" className="h-full w-full" />
                             </div>
                             <p className="text-[50px] font-bold text-black">Pylix</p>
-                        </div>
+                        </Link>
                         {/* The profile and company name part */}
                         <div className="h-118 w-full flex justify-center items-center flex-col gap-4">
-                            <img src="/company.jpg" alt="icon" className=" h-40 w-40 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
-                            <p className={"text-[40px] font-bold text-black"}>Monster Legends</p>
-                            <p className="text-[20px] font-normal text-black">Moslegends@gmail.com</p>
+                            <Image src={company?.logo || "/company.jpg"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
+                            <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
+                            <p className="text-[20px] font-normal text-black">{company?.email}</p>
+                            <p className="text-[18px] border-2 border-gray-400 py-1 px-3 rounded-md font-normal text-black cursor-pointer" onClick={handleSignOut}>Log Out</p>
+                            <SessionChecker />
                         </div>
                         {/* the list part including dashboard, analytics */}
                         <div className="h-147 w-full flex flex-col">
@@ -51,24 +153,24 @@ const page = () => {
                                 </div>
                                 <div className="h-120 w-full flex justify-center items-center">
                                     <BarChart
-                                        labels={["$SRN", "$DOG", "$SIMS", "$CAT", "$OWL", "$ORCH", "$LYD", "$MRV"]}
-                                        allocated={[9000, 20000, 5700, 7000, 1900, 12000, 5000, 6700]}
-                                        distributed={[4000, 4000, 1200, 3500, 600, 11000, 2000, 3500]} 
-                                        allocatedTitle={"Allocated"} 
-                                        distributedTitle={"Distributed"}/>
+                                        labels={labels}
+                                        allocated={allocated}
+                                        distributed={distributed}
+                                        allocatedTitle={"Allocated"}
+                                        distributedTitle={"Distributed"} />
                                 </div>
                             </div>
                             {/*The right part */}
                             <div className="h-120 w-155 rounded-xl flex flex-col items-center justify-center bg-white gap-7">
                                 <div className="relative aspect-video flex justify-center">
-                                    <video className="h-79 w-full" src="/bitcoin.mp4" loop autoPlay={true} muted preload="metadata" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey', height: 350, width: 350, borderRadius: "50%" }} />
+                                    <video className="h-79 w-full" src="/bitcoin.mp4" loop autoPlay={true} muted preload="metadata" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey', height: 400, width: 470, borderRadius: "10%"}} />
                                 </div>
-                                <div className="h-110 w-100 flex flex-col justify-center items-center gap-5 border-2 border-gray-400 rounded-xl">
+                                <div className="h-110 w-100 flex flex-col justify-center items-center gap-3 border-2 border-gray-400 rounded-xl">
                                     <div className="h-13 w-full flex justify-center px-3">
                                         <p className="text-[30px] font-normal text-gray-500">Number of Coins Owned</p>
                                     </div>
                                     <div className="h-14 w-full flex justify-center items-center px-3">
-                                        <p className="text-[60px] font-bold text-black">200</p>
+                                        <p className="text-[60px] font-bold text-black">{coinCount}</p>
                                     </div>
                                 </div>
                             </div>
@@ -82,8 +184,7 @@ const page = () => {
                                 </div>
                                 <div className="h-120 w-full flex justify-center items-center">
                                     <PerformanceLine
-                                        initialData={[400, 1000, 300, 5000, 2300, 260, 4300, 200, 160, 610, 5020,
-                                            930, 4100, 8200, 410, 6090]}/>
+                                        initialData={weekData} />
                                 </div>
                             </div>
                             {/*The left part */}
@@ -101,6 +202,7 @@ const page = () => {
                                 </div>
                             </div>
                         </div>
+                        <div></div>
                     </div>
                 </div>
             </div>
