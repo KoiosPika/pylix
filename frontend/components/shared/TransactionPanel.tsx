@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react'
+import React, { use, useState } from 'react'
 import { Fragment, useMemo, useRef, useEffect } from "react";
 import TransactionSum from './TransactionSum';
 import { Rubik } from 'next/font/google';
@@ -56,9 +56,10 @@ function lineSeparator(amount: number) {
                 : "from-orange-950 to-gray-400";
 }
 
-type props = { onNewTransaction?: () => void };
+type props = { playSound?: () => void };
 
-const TransactionPanel = ({ onNewTransaction }: props) => {
+const TransactionPanel = ({ playSound }: props) => {
+    const [existingTxs, setExistingTxs] = useState([]);
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const previousCount = useRef<number>(0);
 
@@ -70,11 +71,30 @@ const TransactionPanel = ({ onNewTransaction }: props) => {
             const res = await getCompanyTransactions("68f5f4c35872994f1c12f124");
 
             console.log("TRANSACTIONS FETCHED: ", res);
-            if (!cancelled) setTransactions(res);
+            if (!cancelled){
+                setTransactions(res);
+                setExistingTxs(res);
+            }
         })();
 
         return () => { cancelled = true; };
     }, []);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            // Check for new transactions
+            (async () => {
+                const res = await getCompanyTransactions("68f5f4c35872994f1c12f124");
+                if (res.length > existingTxs.length) {
+                    setTransactions(res);
+                    setExistingTxs(res);
+                    playSound?.();
+                }
+            })();
+        }, 30000);
+
+        return () => clearInterval(interval);
+    }, [transactions]);
 
     // derive groups from transactions (no extra state needed)
     const groups = useMemo(
@@ -86,10 +106,10 @@ const TransactionPanel = ({ onNewTransaction }: props) => {
     useEffect(() => {
         const count = transactions.length;
         if (previousCount.current && count > previousCount.current) {
-            onNewTransaction?.();
+            playSound?.();
         }
         previousCount.current = count;
-    }, [transactions, onNewTransaction]);
+    }, [transactions, playSound]);
 
     return (
         <div className={`${rubikFont.className}`}>

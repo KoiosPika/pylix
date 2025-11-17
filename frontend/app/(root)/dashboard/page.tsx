@@ -8,7 +8,7 @@ import CreateCoinDialog from "@/components/shared/CreateCoinDialog";
 import SessionChecker from "@/components/shared/SessionChecker";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useRef, useEffect, useState} from "react";
+import { useRef, useEffect, useState } from "react";
 import Company, { ICompany } from "@/lib/database/models/company.model";
 import { getCompanyByEmail } from "@/lib/database/actions/company.actions";
 import Link from "next/link";
@@ -74,12 +74,12 @@ const Page = () => {
     );
   }
 
-  const trackNewTransactions = () => {
+  const playSound = () => {
     const soundElement = bellSound.current;
     if (!soundElement) return;
     soundElement.pause();
     soundElement.currentTime = 0;
-    soundElement.play().catch(() => {});
+    soundElement.play().catch(() => { });
   }
 
   const createTransaction = async () => {
@@ -113,7 +113,10 @@ const Page = () => {
             </Link>
             {/* The profile and company name part */}
             <div className="h-118 w-full flex justify-center items-center flex-col gap-4">
-              <Image src={company?.logo || "/company.jpg"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
+              <div className="rounded-full" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                {company && <Image src={company?.logo || '/loading.png'} height={400} width={400} alt="icon" className="h-50 w-50 rounded-full" />}
+                {!company && <Image src={"/loading.png"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-full animate-spin p-10" />}
+              </div>
               <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
               <p className="text-[20px] font-normal text-black">{company?.email}</p>
               <p className="text-[18px] border-2 border-gray-400 py-1 px-3 rounded-md font-normal text-black cursor-pointer" onClick={handleSignOut}>Log Out</p>
@@ -138,7 +141,7 @@ const Page = () => {
               </div>
               {/* the left part where the search bar is */}
               <div className="h-30 w-126 ml-auto flex justify-center items-center flex-row gap-7 px-10">
-                <CreateCoinDialog onCoinCreated={handleNewCoinCreated}/>
+                <CreateCoinDialog onCoinCreated={handleNewCoinCreated} />
               </div>
             </div>
             {/* the middle part where all the games are listed horizantely */}
@@ -167,14 +170,14 @@ const Page = () => {
               <div className="h-[140px] w-full flex items-center flex-row p-[50px]">
                 <p className="text-[35px] font-bold text-black hover:font-bold">Transactions</p>
                 <div className="ml-auto h-14 w-14 rounded-sm">
-                  <audio ref={bellSound} src="/bell.mp3" preload="auto"/>
+                  <audio ref={bellSound} src="/bell.mp3" preload="auto" />
                   <img onClick={createTransaction} src="/bell.svg" alt="icon" className="h-full w-full" />
                 </div>
               </div>
               {/*the transaction time and value */}
               <div className="h-full">
                 <ScrollArea className="h-280">
-                  <TransactionPanel onNewTransaction={trackNewTransactions} />
+                  <TransactionPanel playSound={playSound} />
                   <ScrollBar orientation="vertical" className="hidden" />
                 </ScrollArea>
               </div>
