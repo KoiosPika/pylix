@@ -11,7 +11,7 @@ export async function createCompanyAndKey(input: { name: string; email: string; 
   const passwordHash = await bcrypt.hash(input.password, 12);
 
   console.log("Starting company creation for:", input.name, input.email);
-  
+
   const company = await Company.create({
     name: input.name,
     email: input.email.toLowerCase(),
@@ -48,4 +48,12 @@ export async function rotateCompanyApiKey(companyId: string) {
 
   if (!updated) throw new Error("Company not found");
   return { apiKey: rawKey };
+}
+
+export async function verifyCompanyWithIdAndApiKey(companyId: string, rawKey: string) {
+  const company = await Company.findById(new Types.ObjectId(companyId)).select(["_id", "apiKeyHash", "name"]).lean();
+  if (!company) return null;
+  const isValid = await argon2.verify(company.apiKeyHash, rawKey);
+  if (!isValid) return null;
+  return company;
 }

@@ -47,6 +47,7 @@ export default function Sparkline({ coinId }: { coinId: string }) {
 
     // run this useEffect every 30 seconds to fetch new data points
     useEffect(() => {
+        console.log("Fetching new sparkline data...");
         const interval = setInterval(() => {
             async function getData() {
                 const res = await getSparklineData({ coinId: coinId, availableData })
@@ -75,9 +76,11 @@ export default function Sparkline({ coinId }: { coinId: string }) {
             }
 
             getData();
-        }, 60000);
+        }, 600000);
 
-        return () => clearInterval(interval);
+        if (availableData && availableData.length > 0) {
+            return () => clearInterval(interval);
+        }
     }, [availableData, data]);
 
     const isUp = (data[data.length - 1] ?? 0) >= (data[0] ?? 0);

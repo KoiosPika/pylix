@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Rubik } from "next/font/google"
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ICoin } from "@/lib/database/models/coin.model";
 import { getCoinById } from "@/lib/database/actions/coin.actions";
@@ -14,9 +14,16 @@ const rubikFont = Rubik({
     weight: ["400"]
 })
 
-const Page = ({ searchParams }: { searchParams: { query?: string } }) => {
+const Page = () => {
 
-    const paramsId = searchParams?.query ?? '';
+    const searchParams = useSearchParams(); // URLSearchParams-like
+    const [paramsId, setParamsId] = useState("");
+
+    useEffect(() => {
+        const query = searchParams.get("query") ?? "";
+        setParamsId((query).toString());
+    }, [searchParams]);
+
 
     const [supply, setSupply] = useState(0);
     const [coin, setCoin] = useState<null | ICoin>(null);
@@ -28,7 +35,9 @@ const Page = ({ searchParams }: { searchParams: { query?: string } }) => {
             setCoin(coinData);
         };
 
-        fetchCoinById();
+        if (paramsId){
+            fetchCoinById();
+        }
     }, [paramsId]);
 
     const handleIncreaseSupply = async () => {
@@ -42,13 +51,13 @@ const Page = ({ searchParams }: { searchParams: { query?: string } }) => {
         };
 
         const res = await fetch('http://localhost:4000/v1/coins/mint', {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "x-api-key": "pylix_0e9000f296964e70907e934bcde40c87"
-                },
-                body: JSON.stringify(payload)
-            });
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-api-key": "pylix_0e9000f296964e70907e934bcde40c87"
+            },
+            body: JSON.stringify(payload)
+        });
 
         if (res.ok) {
             router.push('/dashboard');

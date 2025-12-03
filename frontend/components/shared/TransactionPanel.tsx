@@ -91,7 +91,7 @@ const TransactionPanel = ({ playSound }: props) => {
                     playSound?.();
                 }
             })();
-        }, 30000);
+        }, 300000);
 
         return () => clearInterval(interval);
     }, [transactions]);

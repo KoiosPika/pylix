@@ -37,7 +37,7 @@ const page = () => {
     const [company, setCompany] = useState<ICompany | null>(null);
     const [coins, setCoins] = useState<any[]>([]);
     const [weekData, setWeekData] = useState<any>();
-    const [selectedCoin, setSelectedCoin] = useState<any>({index: 0, coin: null});
+    const [selectedCoin, setSelectedCoin] = useState<any>({ index: 0, coin: null });
     const [pieChart, setPieChart] = useState({ allocated: 0, distributed: 0 })
     const [PerformanceLineData, setPerformanceLineData] = useState([0, 0, 0, 0, 0, 0, 0]);
 
@@ -112,8 +112,8 @@ const page = () => {
     {/* Map each coin in a DoughnutChart*/ }
     const pieLabels = ["Allocated", "Distributed"]
 
-    const handleCoinChange = (index:number) => {
-        setSelectedCoin({index, coin: coins[index] || null});
+    const handleCoinChange = (index: number) => {
+        setSelectedCoin({ index, coin: coins[index] || null });
 
         setPieChart({ allocated: Number(selectedCoin.coin?.initialSupply), distributed: Number(selectedCoin.coin?.currentSupply) })
         // setPieChart({ allocated: 30000, distributed: 35000 })
@@ -152,7 +152,10 @@ const page = () => {
                         </Link>
                         {/* The profile and company name part */}
                         <div className="h-118 w-full flex justify-center items-center flex-col gap-4">
-                            <Image src={company?.logo || "/company.jpg"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} />
+                            <div className="rounded-full" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                                {company && <Image src={company?.logo || '/loading.png'} height={400} width={400} alt="icon" className="h-50 w-50 rounded-full" />}
+                                {!company && <Image src={"/loading.png"} height={400} width={400} alt="icon" className="h-50 w-50 rounded-full animate-spin p-10" />}
+                            </div>
                             <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
                             <p className="text-[20px] font-normal text-black">{company?.email}</p>
                             <p className="text-[18px] border-2 border-gray-400 py-1 px-3 rounded-md font-normal text-black cursor-pointer" onClick={handleSignOut}>Log Out</p>

@@ -22,7 +22,7 @@ export default function PerformanceLine({initialData}:{initialData:number[]}) {
             setdata(initialData.slice(0, i+1));
             i += 1;
             if (i >= initialData.length) clearInterval(id);
-        }, 600);
+        }, 600000);
         return () => clearInterval(id);
     }, [initialData]);
 
