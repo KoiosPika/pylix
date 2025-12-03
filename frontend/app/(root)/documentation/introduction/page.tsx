@@ -1,6 +1,7 @@
 import BackButton from "@/components/shared/BackButton";
 import { Rubik } from "next/font/google"
 import DocBar from "@/components/shared/DocBar";
+import RotateKeyDialog from "@/components/shared/RotateKeyDialog";
 
 
 const rubikFont = Rubik({
@@ -34,14 +35,14 @@ const page = () => {
                 <div className="h-full w-584 bg-gradient-to-r from-white via-blue-100 to-[#4c339d] rounded-r-[25px] flex flex-row">
                     {/* the left side of the right part */}
                     <div className="h-full w-320 flex flex-col gap-10">
-                         {/* the Title */}
+                        {/* the Title */}
                         <div className="h-30 w-280 ml-20 mt-20 flex items-center">
                             <p className="text-[50px] font-bold text-black">Welcome to Pylix Documentation</p>
                         </div>
-                         {/* the introduction body */}
+                        {/* the introduction body */}
                         <div className="h-250 w-280 ml-20">
                             <p className="text-[35px] font-normal text-black">Our platform is designed to help game developers integrate</p>
-                            <p className="text-[35px] font-normal text-black">cryptocurrency rewards directly into their games, 
+                            <p className="text-[35px] font-normal text-black">cryptocurrency rewards directly into their games,
                                 transforming traditional in-game achievement into valuable digital assets.</p>
                             <div className="h-20 w-15"></div>
                             <p className="text-[45px] font-bold text-black">This documentation will guide you through:</p>
@@ -51,6 +52,8 @@ const page = () => {
                             <p className="text-[35px] font-normal text-black">3- APIs and SDKs for seamless game integration.</p>
                             <p className="text-[35px] font-normal text-black">4- Security and compliance consideration.</p>
                             <p className="text-[35px] font-normal text-black">5- Best practices for creating engaging tokenized economies.</p>
+                            <p className="text-[45px] font-bold text-black mt-10 mb-5">Need to rotate your API Key?</p>
+                            <RotateKeyDialog />
                         </div>
                     </div>
                 </div>

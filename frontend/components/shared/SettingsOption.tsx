@@ -86,8 +86,9 @@ export default function SettingsPage() {
             console.log("MINTING AUTHORITY: ", mintingAuthority);
             setMintingAddress(mintingAuthority.address);
         }
-
-        getAddress();
+        if (!mintingAddress){
+            getAddress();
+        }
     }, []);
 
     if (session.status === 'loading') {
@@ -231,10 +232,10 @@ export default function SettingsPage() {
                         {/* Body of the table */}
                         <ScrollArea className="min-h-0 flex-1">
                             <table className="w-full">
-                                <tbody className="">
+                                <tbody className="flex flex-col gap-2">
                                     {/* First Row */}
-                                    {coins && coins.map((coin: ICoin) => (<>
-                                        <tr className="flex flex-row border-b-2 border-gray-300 bg-gray-100">
+                                    {coins && coins.map((coin: ICoin) => (
+                                        <tr key={coin._id} className="flex flex-row border-b-2 border-gray-300 bg-gray-100">
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.name}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.symbol}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.currentSupply}</td>
@@ -244,9 +245,7 @@ export default function SettingsPage() {
                                             {(coin && coin.authorities.mint !== mintingAddress) && <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
                                                 <div className={`h-20 w-80 text-[28px] font-bold text-red-300 border-4 border-red-300 rounded-2xl bg-white flex justify-center items-center`}>Transfer Ownership</div>
                                             </td>}
-                                        </tr>
-                                        <tr className=" h-[10px]"></tr>
-                                    </>))}
+                                        </tr>))}
                                     <tr className=" h-[10px]"></tr>
                                 </tbody>
                             </table>

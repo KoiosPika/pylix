@@ -35,7 +35,7 @@ interface CreateCoinDialogProps {
 
 const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
 
-    const [newCoinData, setNewCoinData] = useState({ name: "", symbol: "", supply: "" })
+    const [newCoinData, setNewCoinData] = useState({ name: "", symbol: "", supply: "", apiKey: "" })
     const [loading, setLoading] = useState(false)
     const [copied, setCopied] = useState({ state: false, index: -1 })
     const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
@@ -83,7 +83,8 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-api-key": "pylix_0e9000f296964e70907e934bcde40c87"
+                    "x-api-key": newCoinData.apiKey,
+                    "x-admin-secret": "dev-admin-only-change-me"
                 },
                 body: JSON.stringify(payload)
             });
@@ -110,7 +111,6 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
 
                 setStatus("success");
 
-                handleCreateCoin()
             } else {
                 console.error("Error creating coin:", data);
                 setStatus("error");
@@ -137,7 +137,7 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
                     <p className="text-[27px] font-bold text-white">Create New Coin</p>
                 </div>
             </DialogTrigger>
-            {status === "idle" && <DialogContent className={`w-[560px] h-[645px] ${rubikFont.className}`}>
+            {status === "idle" && <DialogContent className={`w-[700px] h-[800px] ${rubikFont.className}`}>
                 <DialogHeader>
                     <DialogTitle className="text-[30px] pb-6 pt-1">Create New Coin</DialogTitle>
                     <DialogClose className={`absolute right-3 top-3 text-bold text-black text-[25px] text-bold ${rubikFont.className}`}>
@@ -171,6 +171,15 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
                         value={newCoinData.supply}
                         onChange={(e) => setNewCoinData({ ...newCoinData, supply: e.target.value })}
                         placeholder="Initial Supply" />
+                </div>
+                <div className="flex flex-col gap-3 pt-5">
+                    <p className="text-[25px] text-black font-bold">Paste your API Key Below:</p>
+                    <Input
+                        className="h-[60px] w-full text-[25px] placeholder:text-[25px] bg-[#E6E6EF]"
+                        type="number"
+                        value={newCoinData.apiKey}
+                        onChange={(e) => setNewCoinData({ ...newCoinData, apiKey: e.target.value })}
+                        placeholder="API Key" />
                 </div>
                 <div className="flex justify-center items-center">
                     <button className="h-15 w-60 bg-[#155DFC] text-white rounded-md mt-4 font-bold text-[25px]" onClick={handleCreateCoin} disabled={loading}>
@@ -209,7 +218,7 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
                     <DialogDescription className="text-[20px]">We apologize, some unexpected error occurred.</DialogDescription>
                 </DialogHeader>
                 <div>
-                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={() => { setStatus("idle"); setData(null); setNewCoinData({ name: "", symbol: "", supply: "" }) }}>
+                    <button className="h-[50px] w-full bg-gradient-to-r from-[#48A2E1] via-[#3357B5] to-[#4223A4] text-white rounded-md mt-4 font-bold text-[25px]" onClick={() => { setStatus("idle"); setData(null); setNewCoinData({ name: "", symbol: "", supply: "", apiKey: "" }) }}>
                         Try Again
                     </button>
                 </div>

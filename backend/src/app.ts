@@ -19,8 +19,9 @@ export function buildApp() {
   });
 
   app.register(cors, {
-    origin: env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()),
+    origin: true,
     credentials: true,
+    methods: ["GET", "POST", "OPTIONS"],
   });
 
   app.register(rateLimit, { max: 1000, timeWindow: "1 minute" });

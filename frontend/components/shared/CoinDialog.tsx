@@ -30,6 +30,7 @@ const rubikFont = Rubik({
 const CoinDialog = ({ coin }: CoinDialogProps) => {
 
     const [address, setAddress] = useState("");
+    const [startFetching, setStartFetching] = useState(false);
 
     useEffect(() => {
         async function getAddress() {
@@ -37,13 +38,15 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
             console.log("MINTING AUTHORITY: ", mintingAuthority);
             setAddress(mintingAuthority.address);
         }
+        if (startFetching && !address) {
+            getAddress();
+        }
+    }, [startFetching]);
 
-        getAddress();
-    }, [coin]);
     return (
         <Dialog>
             <DialogTrigger>
-                <div className="h-[290px] w-[400px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }}>
+                <div className="h-[290px] w-[400px]  bg-white rounded-lg" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -3px grey' }} onClick={()=> setStartFetching(true)}>
                     <div className="h-[110px] w-full flex items-center flex-row">
                         <div className="h-full w-[200px] flex justify-center items-center flex-col px-[14px] gap-1 overflow-hidden">
                             <p className="text-[35px] font-bold text-black">${coin.symbol}</p>
@@ -99,14 +102,14 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
-                        <>
+                        <div className="h-20 w-full flex justify-center items-center gap-5">
                             {coin.authorities.mint == address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
-                                <Link href="/increase-supply" className="h-15 w-70 text-[25px] bg-blue-600 text-white font-bold cursor-pointer flex justify-center items-center rounded-md">Increase Supply</Link>
+                                <Link href={`/increase-supply?query=${coin._id}`} className="h-15 w-70 text-[25px] bg-blue-600 text-white font-bold cursor-pointer flex justify-center items-center rounded-md">Increase Supply</Link>
                             </div>}
                             {coin.authorities.mint != address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
                                 <div className="h-15 w-70 text-[25px] bg-red-600 text-white font-bold flex justify-center items-center rounded-md">Can't Increase Supply</div>
                             </div>}
-                        </>
+                        </div>
                     </DialogClose>
                 </DialogFooter>
             </DialogContent>
