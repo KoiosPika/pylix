@@ -74,7 +74,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                     </div>
                 </div>
             </DialogTrigger>
-            <DialogContent className={`h-[830px] w-[800px] bg-[#FAFAFB] ${rubikFont.className}`}>
+            <DialogContent className={`h-[1000px] w-[800px] bg-[#FAFAFB] ${rubikFont.className}`}>
                 <DialogHeader>
                     <DialogTitle className="h-15 w-full flex flex-col justify-center">
                         <p className="text-[40px] font-bold text-black">Coin Info</p>
@@ -91,6 +91,10 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Symbol of Coin:</p>
                         <div className="h-[50px] bg-[#e6e6ef] rounded-xl flex items-center px-2 py-1 text-[20px]">{coin.symbol}</div>
+                    </div>
+                    <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
+                        <p className="text-[25px] text-black font-bold">Coin ID:</p>
+                        <div className="h-[50px] bg-[#e6e6ef] rounded-xl flex items-center px-2 py-1 text-[20px]">{coin._id}</div>
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Remaining Number of Tokens:</p>

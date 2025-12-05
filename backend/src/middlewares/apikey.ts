@@ -55,11 +55,11 @@ export async function verifyUserApiKey(req: FastifyRequest, reply: FastifyReply)
     req.company = { id: String(company._id), name: company.name, allowedOrigins: company.allowedOrigins };
 
     const origin = req.headers.origin as string | undefined;
-    if (origin && req.company.allowedOrigins && req.company.allowedOrigins.length > 0) {
-        if (!req.company.allowedOrigins.includes(origin)) {
-            return reply.status(403).send({ error: "Origin not allowed for this company" });
-        }
-    }
+    // if (origin && req.company.allowedOrigins && req.company.allowedOrigins.length > 0) {
+    //     if (!req.company.allowedOrigins.includes(origin)) {
+    //         return reply.status(403).send({ error: "Origin not allowed for this company" });
+    //     }
+    // }
 
     req.log.info({ companyId: req.company.id, route: req.company.routerPath }, "auth ok");
 

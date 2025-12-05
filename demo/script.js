@@ -23,6 +23,13 @@ const puzzleGrid = [
 ];
 
 let cellInputs = []; // 2D array of <input> elements
+let puzzleSolved = false; // track whether Sudoku is solved
+
+// ---- CONFIG FOR API CALL ----
+const API_BASE_URL = "http://localhost:4000/v1/transaction";  // adjust if backend is on a different origin
+const API_KEY = "pylix_7ce8268ec8044b3ebaf2f6ae9614d56a";     // <-- put your x-api-key here
+const COIN_ID = "6912af066d8f77a7cb249764";     // <-- put your CoinId here
+// ------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {
   const gridElement = document.getElementById("sudoku-grid");
@@ -30,11 +37,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const clearBtn = document.getElementById("clear-btn");
   const resetBtn = document.getElementById("reset-btn");
 
+  const rewardBtn = document.getElementById("reward-btn"); // NEW
+
   renderGrid(gridElement);
 
   checkBtn.addEventListener("click", handleCheck);
   clearBtn.addEventListener("click", clearErrors);
   resetBtn.addEventListener("click", resetPuzzle);
+
+  if (rewardBtn) {
+    rewardBtn.addEventListener("click", handleReward);
+  }
 });
 
 function renderGrid(gridElement) {
@@ -89,6 +102,8 @@ function handleCheck() {
   let allFilled = true;
   let allCorrect = true;
 
+  const amountInput = document.getElementById("amount-input");
+
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const input = cellInputs[r][c];
@@ -116,10 +131,14 @@ function handleCheck() {
   }
 
   if (!allFilled) {
+    puzzleSolved = false;
     showMessage("Some cells are still empty.", "warn");
   } else if (allCorrect) {
+    puzzleSolved = true;
+    amountInput.value = "10";
     showMessage("🎉 Great job! You solved the puzzle!", "success");
   } else {
+    puzzleSolved = false;
     showMessage("There are some mistakes. Red cells are incorrect.", "error");
   }
 }
@@ -138,6 +157,8 @@ function clearErrors() {
 }
 
 function resetPuzzle() {
+  puzzleSolved = false;
+
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const input = cellInputs[r][c];
@@ -171,5 +192,83 @@ function showMessage(text, type = "") {
     msg.style.color = "#ca8a04";
   } else {
     msg.style.color = "#111827";
+  }
+}
+
+/**
+ * NEW: Send transaction to backend
+ */
+async function handleReward() {
+  const walletInput = document.getElementById("wallet-input");
+  const amountInput = document.getElementById("amount-input");
+  const txMessage = document.getElementById("tx-message");
+
+  // Clear old message
+  txMessage.textContent = "";
+  txMessage.style.color = "#111827";
+
+  // Optional: require puzzle to be solved first
+  if (!puzzleSolved) {
+    txMessage.textContent = "Please solve the Sudoku and click Check before claiming a reward.";
+    txMessage.style.color = "#ca8a04";
+    return;
+  }
+
+  const userWallet = walletInput.value.trim();
+  const amount = Number(amountInput.value);
+
+  if (!userWallet) {
+    txMessage.textContent = "Wallet address is required.";
+    txMessage.style.color = "#dc2626";
+    return;
+  }
+
+  if (!amount || amount <= 0) {
+    txMessage.textContent = "Amount must be greater than 0.";
+    txMessage.style.color = "#dc2626";
+    return;
+  }
+
+  if (!API_KEY || API_KEY === "YOUR_API_KEY_HERE") {
+    txMessage.textContent = "API key is not configured in the frontend.";
+    txMessage.style.color = "#dc2626";
+    return;
+  }
+
+  if (!COIN_ID || COIN_ID === "YOUR_COIN_ID_HERE") {
+    txMessage.textContent = "CoinId is not configured in the frontend.";
+    txMessage.style.color = "#dc2626";
+    return;
+  }
+
+  const payload = {
+    CoinId: COIN_ID,
+    userWallet,
+    amount,
+  };
+
+  try {
+    const res = await fetch(API_BASE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": API_KEY,
+        "x-admin-secret": "dev-admin-only-change-me"
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      const errorMsg = data?.error || `Request failed with status ${res.status}`;
+      throw new Error(errorMsg);
+    }
+
+    txMessage.textContent = `✅ Transaction created! ID: ${data.id}, amount: ${data.amount}`;
+    txMessage.style.color = "#16a34a";
+  } catch (err) {
+    txMessage.textContent = `❌ ${err.message || "Something went wrong creating the transaction."}`;
+    txMessage.style.color = "#dc2626";
   }
 }
