@@ -34,7 +34,7 @@ function getConnection() {
 }
 
 function loadSigner() {
-    const signerSecret = process.env.SOLANA_SIGNER;
+    const signerSecret = process.env.PLATFORM_SIGNER_SECRET;
 
     if (!signerSecret) {
         throw new Error("Missing SOLANA_SIGNER");
@@ -235,7 +235,11 @@ export async function mintNow(req: SendRequest) {
     try {
         sig = await sendAndConfirmTransaction(conn, tx, [signer]);
 
-        await recordTransaction({ Coin: coin, userWallet, amount, idempotencyKey, sig });
+        // await recordTransaction({ Coin: coin, userWallet, amount, idempotencyKey, sig });
+
+        const currentInitialSupply = coin.initialSupply || "0";
+        const newInitialSupply = Number(amount) + Number(currentInitialSupply);
+        await Coin.findByIdAndUpdate(coinId, { initialSupply: newInitialSupply });
 
         return { ok: true, signature: sig };
     } catch (error: any) {

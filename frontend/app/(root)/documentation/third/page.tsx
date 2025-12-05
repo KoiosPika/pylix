@@ -69,12 +69,12 @@ const page = () => {
                                 <div className="h-200 w-320 border-b-2 border-gray-300">
                                     {/* the Title */}
                                     <div className="h-30 w-280 ml-20 mt-20 flex items-center">
-                                        <p className="text-[40px] font-bold text-black">Creating a Transaction</p>
+                                        <p className="text-[40px] font-bold text-black">Getting a Transaction</p>
                                     </div>
                                     {/* the body */}
                                     <div className="h-90 w-280 ml-20">
                                         <p className="text-[30px] font-normal text-black">
-                                            To create a transaction, you need to provide the necessary details such as the Coin ID, Destination Wallet Public Key, and Amount. You can use the following endpoint to create a transaction:
+                                            To get transaction details, you need to provide the Transaction ID. You can use the following endpoint to retrieve detailed information about a specific transaction:
                                         </p>
                                     </div>
                                 </div>

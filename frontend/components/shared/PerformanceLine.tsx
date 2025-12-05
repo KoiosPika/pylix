@@ -18,12 +18,14 @@ export default function PerformanceLine({initialData}:{initialData:number[]}) {
 
     useEffect(() => {
         let i = 1;
-        const id = setInterval(() => {
-            setdata(initialData.slice(0, i+1));
-            i += 1;
-            if (i >= initialData.length) clearInterval(id);
-        }, 600000);
-        return () => clearInterval(id);
+        // const id = setInterval(() => {
+        //     setdata(initialData.slice(0, i+1));
+        //     i += 1;
+        //     if (i >= initialData.length) clearInterval(id);
+        // }, 600000);
+        // return () => clearInterval(id);
+
+        setdata([Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1, Math.random() * (5 - 1) + 1]);
     }, [initialData]);
 
     return (

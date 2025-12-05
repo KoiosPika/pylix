@@ -176,7 +176,6 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
                     <p className="text-[25px] text-black font-bold">Paste your API Key Below:</p>
                     <Input
                         className="h-[60px] w-full text-[25px] placeholder:text-[25px] bg-[#E6E6EF]"
-                        type="number"
                         value={newCoinData.apiKey}
                         onChange={(e) => setNewCoinData({ ...newCoinData, apiKey: e.target.value })}
                         placeholder="API Key" />

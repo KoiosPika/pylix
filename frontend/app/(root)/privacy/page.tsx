@@ -26,12 +26,12 @@ const Page = () => {
                     {/* The top part of the page */}
                     <div className="h-40 w-full flex flex-row border-b-2 border-gray-300">
                         {/* The logo and website name part */}
-                        <div className="h-full w-130 flex flex-row justify-center items-center gap-6">
+                        <Link href={'/'} className="h-full w-130 flex flex-row justify-center items-center gap-6">
                             <div className="h-35 w-35 rounded-full p-5 bg-white">
                                 <img src="/logo.jpg" alt="icon" className="h-full w-full" />
                             </div>
                             <p className="text-[60px] font-bold text-white">Pylix</p>
-                        </div>
+                        </Link>
                         {/* The middle part where we have "Dahboard", "Term of Use", "Privacy Policy" */}
                         <Landpage />
                         {/* The right part which have "Login", "Contact Us" */}
