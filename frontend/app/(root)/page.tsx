@@ -30,7 +30,7 @@ const Page = () => {
                     {/* The top part of the page */}
                     <div className="h-40 w-full flex flex-row border-b-2 border-gray-300">
                         {/* The logo and website name part */}
-                        <Link href={'/landingpage'} className="h-full w-130 flex flex-row justify-center items-center gap-6 cursor-pointer">
+                        <Link href={'/'} className="h-full w-130 flex flex-row justify-center items-center gap-6 cursor-pointer">
                             <div className="h-35 w-35 rounded-full p-5 bg-white">
                                 <img src="/logo.jpg" alt="icon" className="h-full w-full" />
                             </div>

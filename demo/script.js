@@ -27,8 +27,8 @@ let puzzleSolved = false; // track whether Sudoku is solved
 
 // ---- CONFIG FOR API CALL ----
 const API_BASE_URL = "http://localhost:4000/v1/transaction";  // adjust if backend is on a different origin
-const API_KEY = "pylix_7ce8268ec8044b3ebaf2f6ae9614d56a";     // <-- put your x-api-key here
-const COIN_ID = "6912af066d8f77a7cb249764";     // <-- put your CoinId here
+const API_KEY = "pylix_f6bb72aad4c3470587e0dde850120baf";     // <-- put your x-api-key here
+const COIN_ID = "693279cdcc0dd700e42a6e0d";     // <-- put your CoinId here
 // ------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {

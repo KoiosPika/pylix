@@ -18,6 +18,13 @@ const Page = () => {
 
     const searchParams = useSearchParams(); // URLSearchParams-like
     const [paramsId, setParamsId] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [detailsFilled, setDetailsFilled] = useState({
+        cardholderName: "",
+        cardNumber: "",
+        expirationDate: "",
+        cvv: ""
+    });
 
     useEffect(() => {
         const query = searchParams.get("query") ?? "";
@@ -54,7 +61,7 @@ const Page = () => {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "x-api-key": "pylix_0e9000f296964e70907e934bcde40c87"
+                "x-api-key": "pylix_f6bb72aad4c3470587e0dde850120baf"
             },
             body: JSON.stringify(payload)
         });
@@ -62,6 +69,15 @@ const Page = () => {
         if (res.ok) {
             router.push('/dashboard');
         }
+    }
+
+    const fillDummyDetails = () => {
+        setDetailsFilled({
+            cardholderName: "John Doe",
+            cardNumber: "4111111111111111",
+            expirationDate: "12/25",
+            cvv: "123"
+        });
     }
 
     return (
@@ -92,7 +108,7 @@ const Page = () => {
                             <div className="w-2/3 flex flex-col justify-center items-center gap-4">
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">Current Supply:</p>
-                                    <div className="text-[25px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg">{coin?.currentSupply.toLocaleString()}</div>
+                                    <div className="text-[25px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg">{coin?.initialSupply.toLocaleString()}</div>
                                 </div>
                                 <Image src="/down.svg" alt="arrow down" width={50} height={50} className="mt-7" />
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
@@ -105,29 +121,32 @@ const Page = () => {
                         <Image src="/right.svg" className="rotate-270" alt="arrow right" width={80} height={80} />
                         {/* for checkout */}
                         <div className="w-[700px] h-[1050px] rounded-2xl bg-white flex flex-col justify-center items-center">
-                            <div className="mr-auto w-full px-7 py-4 text-[30px] font-bold border-b-2 border-gray-300">Checkout</div>
+                            <div className="mr-auto w-full flex flex-row items-center gap-4 px-7 py-4 text-[30px] font-bold border-b-2 border-gray-300">
+                                <p>Checkout</p>
+                                <p onClick={fillDummyDetails} className="bg-blue-600 text-[17px] text-center h-[30px] text-white px-2 rounded-md cursor-pointer">Fill dummy details</p>
+                            </div>
                             <div className="w-2/3 flex flex-col justify-center items-center gap-4">
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">Cardholder Name:</p>
-                                    <Input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="John Doe" />
+                                    <input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="John Doe" value={detailsFilled.cardholderName} onChange={(e) => setDetailsFilled({...detailsFilled, cardholderName: e.target.value})} />
                                 </div>
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">Card Number:</p>
-                                    <Input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="1234 5678 9012 3456" />
+                                    <input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="1234 5678 9012 3456" value={detailsFilled.cardNumber} onChange={(e) => setDetailsFilled({...detailsFilled, cardNumber: e.target.value})} />
                                 </div>
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">Expiration Date:</p>
-                                    <Input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="MM/YY" />
+                                    <input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="MM/YY" value={detailsFilled.expirationDate} onChange={(e) => setDetailsFilled({...detailsFilled, expirationDate: e.target.value})} />
                                 </div>
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">CVV:</p>
-                                    <Input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="123" />
+                                    <input type="text" className="text-[25px] h-[60px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg" placeholder="123" value={detailsFilled.cvv} onChange={(e) => setDetailsFilled({...detailsFilled, cvv: e.target.value})} />
                                 </div>
                                 <div className="mt-7 mr-auto w-full gap-2 flex flex-col">
                                     <p className="text-[30px] font-bold mb-2">Total:</p>
                                     <div className="text-[25px] w-full bg-[#e6e6ef] px-4 py-3 rounded-lg">${(supply * 0.003).toFixed(2)}</div>
                                 </div>
-                                <div className="mt-10 bg-blue-600 text-[25px] text-white font-bold rounded-md px-10 py-3 cursor-pointer" onClick={handleIncreaseSupply}>Submit Payment</div>
+                                <div className="mt-10 bg-blue-600 text-[25px] text-white font-bold rounded-md px-10 py-3 cursor-pointer" onClick={handleIncreaseSupply}>{loading ? "Processing..." : "Submit Payment"}</div>
                             </div>
                         </div>
                     </div>

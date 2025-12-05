@@ -98,7 +98,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                     </div>
                     <div className="h-35 w-full flex flex-col justify-center p-3 gap-3">
                         <p className="text-[25px] text-black font-bold">Remaining Number of Tokens:</p>
-                        <div className="h-[50px] bg-[#e6e6ef] rounded-xl flex items-center px-2 py-1 text-[20px]">{coin.currentSupply}</div>
+                        <div className="h-[50px] bg-[#e6e6ef] rounded-xl flex items-center px-2 py-1 text-[20px]">{Number(coin.initialSupply) - Number(coin.currentSupply)}</div>
                     </div>
                     <div className="h-[150px] w-full bg-white flex justify-center items-center border-t-2 border-b-2 border-gray-300 py-2 my-6">
                         <Sparkline coinId={coin._id} />

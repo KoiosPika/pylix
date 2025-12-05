@@ -47,12 +47,11 @@ const page = () => {
                                 <div className="h-120 w-320 border-b-2 border-gray-300">
                                     {/* the Title */}
                                     <div className="h-30 w-280 ml-20 mt-20 flex items-center">
-                                        <p className="text-[40px] font-bold text-black">Charges</p>
+                                        <p className="text-[40px] font-bold text-black">Transactions</p>
                                     </div>
                                     {/* the body */}
                                     <div className="h-90 w-280 ml-20">
-                                        <p className="text-[30px] font-normal text-black">The charge object represent a single attempt to move money into your account.
-                                            some legacy payment flows create Charges directly, which is not recommended for new integrations.
+                                        <p className="text-[30px] font-normal text-black">The Transaction object represents a payment transaction made using a specific coin. It contains details about the transaction, including the coin used, destination wallet, amount, and timestamps.
                                         </p>
                                     </div>
                                 </div>
@@ -60,7 +59,7 @@ const page = () => {
                                 <div className=" w-320 flex flex-col gap-5">
                                     {/* the Title */}
                                     <div className="h-30 w-280 ml-20 mt-20 flex items-center">
-                                        <p className="text-[40px] font-bold text-black">The Charge Object</p>
+                                        <p className="text-[40px] font-bold text-black">The Transaction Object</p>
                                     </div>
                                     <div className="h-20 w-280 ml-20 border-b-2 border-gray-300">
                                         <p className="text-[40px] font-bold text-black">Attributes</p>
