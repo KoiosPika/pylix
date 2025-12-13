@@ -18,14 +18,14 @@ const Landpage = () => {
                 ${isActive("/dashboard") ? "bg-[#30077d]  text-yellow-300" : "hover:bg-gray-200 hover:text-[#30077d] text-white"}`}>
                 <p className="text-[30px] font-normal cursor-pointer">Dashboard</p>
             </Link>
-            {/* The Terms of Use button */}
+            {/* When the user clicks the “Terms of Use” button, the website shall allow the user to review terms of use. */}
             <Link
                 href="/terms"
                 className={`h-20 w-75 rounded-md flex justify-center items-center  transition 
                 ${isActive("/terms") ? "bg-[#30077d] text-yellow-300" : "hover:bg-gray-200 hover:text-[#30077d] text-white" }`}>
                 <p className="text-[30px] font-normal cursor-pointer">Terms of Use</p>
             </Link>
-            {/* The Privacy Policy button */}
+            {/* When the user clicks the “Privacy Policy” button, the website shall allow the user to review privacy policy. */}
             <Link
                 href="/privacy"
                 className={`h-20 w-75 rounded-md flex justify-center items-center  transition 

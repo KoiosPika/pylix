@@ -1,5 +1,6 @@
 import { Schema, models, model, Document, Model } from "mongoose";
 
+// Define the ICoin interface
 export interface ICoin extends Document {
   _id: string;
   companyId: string;
@@ -24,7 +25,7 @@ export interface ICoin extends Document {
   updatedAt: Date;
 }
 
-
+// Define the Coin schema
 const CoinSchema = new Schema({
   companyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
 
@@ -53,11 +54,13 @@ const CoinSchema = new Schema({
   updatedAt: { type: Date, default: () => new Date() },
 });
 
+// Pre-save hook to update the updatedAt field
 CoinSchema.pre("save", function (next) {
   (this as any).updatedAt = new Date();
   next();
 });
 
+// Create and export the Coin model
 const Coin = models.Coin as Model<ICoin> || model('Coin', CoinSchema);
 
 export default Coin;

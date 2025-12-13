@@ -123,6 +123,7 @@ const TransactionPanel = ({ playSound }: props) => {
                         </div>
 
                         {items.map((tx:any, idx) => (
+                            // When the user clicks on a transaction in the Dashboard page, the website shall allow the user to view information about this transaction
                             <TransactionSum
                                 key={`${groupkey}-${idx}-${tx.symbol}-${tx.userWallet}`}
                                 tx={tx}

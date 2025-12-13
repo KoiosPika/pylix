@@ -60,6 +60,7 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
         }
     }, [session])
 
+    // Function to handle coin creation
     const handleCreateCoin = async () => {
 
         const recipientAddress = await getRecipientAddress();
@@ -67,7 +68,6 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
         console.log("Recipient Address: ", recipientAddress.address);
         const payload = {
             decimals: 9,
-            // recipient must be base 58 and between 32 and 44 characters
             recipient: recipientAddress.address,
             amount: "1000000000",
             metadata: {
@@ -121,6 +121,7 @@ const CreateCoinDialog = ({onCoinCreated}: CreateCoinDialogProps) => {
         }
     }
 
+    // Function to copy text to clipboard
     const copyToClipboard = (text: string, index: number) => {
         navigator.clipboard.writeText(text).then(() => {
             setCopied({ state: true, index });

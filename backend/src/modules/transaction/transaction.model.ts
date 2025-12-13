@@ -1,5 +1,7 @@
 import {Model, models, model, Document, Schema} from "mongoose"
 
+
+// Define the ITransaction interface
 export interface ITransaction extends Document {
     _id: string;
     CompanyId: string;
@@ -12,6 +14,7 @@ export interface ITransaction extends Document {
     updatedAt: Date;
 }
 
+// Define the Transaction schema
 const TransactionSchema = new Schema({
     CompanyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
     CoinId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Coin" },
@@ -23,6 +26,7 @@ const TransactionSchema = new Schema({
     updatedAt: { type: Date, default: () => new Date() },
 })
 
+// Update updatedAt before saving
 TransactionSchema.pre("save", function(next) {
     (this as any).updatedAt = new Date();
     next();

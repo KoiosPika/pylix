@@ -18,11 +18,13 @@ interface SendRequest {
     idempotencyKey: string;
 }
 
+// Convert amount string to base units
 function toBaseUnits(amountStr: string, decimals: number): bigint {
   if (!/^\d+$/.test(amountStr)) throw { statusCode: 400, message: "Amount must be an integer string" };
   return BigInt(amountStr) * (10n ** BigInt(decimals));
 }
 
+// Get Solana connection
 function getConnection() {
     const url = process.env.SOLANA_RPC_URL;
 
@@ -33,6 +35,7 @@ function getConnection() {
     return new Connection(url, "confirmed");
 }
 
+// Load platform signer
 function loadSigner() {
     const signerSecret = process.env.PLATFORM_SIGNER_SECRET;
 
@@ -57,6 +60,7 @@ function loadSigner() {
     }
 }
 
+// Ensure Associated Token Account exists
 async function ensureAta(conn: Connection, payer: PublicKey, owner: PublicKey, mint: PublicKey) {
     const ata = await getAssociatedTokenAddress(mint, owner);
     const info = await conn.getAccountInfo(ata);
@@ -69,6 +73,7 @@ async function ensureAta(conn: Connection, payer: PublicKey, owner: PublicKey, m
     return { ata, instructions };
 }
 
+// Fetch coin details
 async function fetchCoin(coinId: string) {
     const coin = await Coin.findById(coinId).lean();
     if (!coin) {
@@ -82,6 +87,7 @@ async function fetchCoin(coinId: string) {
     return coin;
 }
 
+// Record transaction in database
 async function recordTransaction({ Coin, userWallet, amount, idempotencyKey, sig }: any) {
     const transaction = await TransactionModel.create({
         CompanyId: Coin.companyId,
@@ -95,6 +101,7 @@ async function recordTransaction({ Coin, userWallet, amount, idempotencyKey, sig
     return transaction;
 }
 
+// Transfer tokens now
 export async function transferNow(req: SendRequest) {
     const { coinId, userWallet, amount, idempotencyKey } = req;
 
@@ -165,6 +172,7 @@ export async function transferNow(req: SendRequest) {
     }
 }
 
+// Mint tokens now
 export async function mintNow(req: SendRequest) {
     const { coinId, userWallet, amount, idempotencyKey } = req;
 

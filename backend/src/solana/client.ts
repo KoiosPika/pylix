@@ -5,6 +5,7 @@ const COMMITMENT: Commitment = "confirmed";
 
 let conn: Connection | null = null;
 
+// Singleton pattern to get or create the Solana connection
 export function getConnection() {
     if (!conn) {
         if (!env.SOLANA_RPC_URL) {

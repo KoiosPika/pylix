@@ -40,7 +40,7 @@ const Page = () => {
                         <Landpage />
                         {/* The right part which have "Login", "Contact Us" */}
                         <div className="h-full w-160 flex flex-row justify-center items-center gap-2">
-                            {/* The Login button */}
+                            {/* When new user clicks the “Login” button, the website shall allow the user to login. */}
                             {status === "authenticated" && <div className="h-25 w-70 rounded-md flex justify-center items-center">
                                 <p className="text-[30px] font-bold text-[#4223A4] bg-white cursor-pointer rounded-md px-10 py-2" onClick={handleSignOut}>Log Out</p>
                             </div>}
@@ -49,7 +49,7 @@ const Page = () => {
                                     <p className="text-[30px] font-bold text-[#4223A4] bg-white cursor-pointer rounded-md px-10 py-2">Log In</p>
                                 </Link>
                             </div>}
-                            {/* The Contact Us button */}
+                            {/* When the user clicks the “Contact Us” button, the website shall allow the user to contact the platform’s team. */}
                             <div className="h-full w-full rounded-md flex justify-center items-center">
                                 <Contact />
                             </div>

@@ -21,7 +21,7 @@ export default function Sidebar() {
                 </div>
                 <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Dashboard</p>
             </Link>
-            {/* analytics */}
+            {/* When the user clicks on the “Analytics” tab on the Dashboard page, the website shall display the Analytics page */}
             <Link
                 href="/analytics"
                 className={`flex flex-row items-center gap-6 w-[250px] px-2 py-3 rounded-lg transition 
@@ -31,7 +31,7 @@ export default function Sidebar() {
                 </div>
                 <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Analytics</p>
             </Link>
-            {/* documentation */}
+            {/* When the user clicks on the “Documentations” tab on the Dashboard page, the website shall display the Documentations page. */}
             <Link
                 href="/documentation/introduction"
                 className={`flex flex-row items-center gap-6 w-[250px] px-2 py-3 rounded-lg transition 
@@ -41,7 +41,7 @@ export default function Sidebar() {
                 </div>
                 <p className="text-[20px] font-normal text-[#654BF6] hover:font-bold cursor-pointer">Documentation</p>
             </Link>
-            {/* Settings */}
+            {/* When the user clicks on the “Settings” tab on the Dashboard page, the website shall display the Settings page. */}
             <Link
                 href="/settings"
                 className={`flex flex-row items-center gap-6 w-[250px] px-2 py-3 rounded-lg transition 

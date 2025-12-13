@@ -5,13 +5,17 @@ import Company from "./company.model";
 import { Types } from "mongoose";
 
 export async function createCompanyAndKey(input: { name: string; email: string; password: string; allowedOrigins?: string[] }) {
+
+  // Generate API key and hash it
   const apiKey = `pylix_${uuidv4().replace(/-/g, "")}`;
   const apiKeyHash = await argon2.hash(apiKey);
 
+  // Hash the company password
   const passwordHash = await bcrypt.hash(input.password, 12);
 
   console.log("Starting company creation for:", input.name, input.email);
 
+  // Create the company in the database
   const company = await Company.create({
     name: input.name,
     email: input.email.toLowerCase(),
@@ -27,6 +31,7 @@ export async function createCompanyAndKey(input: { name: string; email: string; 
   return { company, apiKey: apiKey };
 }
 
+// Find company by API key
 export async function findCompanyByApiKey(rawKey: string) {
   const companies = await Company.find({ status: "active" }).select(["_id", "apiKeyHash", "allowedOrigins", "name"]).lean();
   for (const c of companies) {
@@ -36,6 +41,7 @@ export async function findCompanyByApiKey(rawKey: string) {
   return null;
 }
 
+// Rotate company API key
 export async function rotateCompanyApiKey(companyId: string) {
   const rawKey = `pylix_${uuidv4().replace(/-/g, "")}`;
   const apiKeyHash = await argon2.hash(rawKey);
@@ -50,6 +56,7 @@ export async function rotateCompanyApiKey(companyId: string) {
   return { apiKey: rawKey };
 }
 
+// Verify company by ID and API key
 export async function verifyCompanyWithIdAndApiKey(companyId: string, rawKey: string) {
   const company = await Company.findById(new Types.ObjectId(companyId)).select(["_id", "apiKeyHash", "name"]).lean();
   if (!company) return null;

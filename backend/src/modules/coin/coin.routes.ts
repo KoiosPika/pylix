@@ -8,15 +8,18 @@ import { getPlatformPublicKey } from "../../solana/signer";
 import { PublicKey } from "@solana/web3.js";
 import { setMintAuthority } from "../../solana/token";
 
+// Define coin-related routes
 export async function coinRoutes(app: FastifyInstance) {
     app.addHook("preHandler", verifyApiKey);
 
+    // List Coins endpoint
     app.get("/v1/coins", async (req, reply) => {
         const companyId = new Types.ObjectId(req.company!.id);
         const list = await Coin.find({ companyId: companyId }).lean();
         return reply.send(list);
     });
 
+    // Create Coin endpoint
     app.post("/v1/coins", async (req, reply) => {
         const Body = z.object({
             name: z.string().min(2).max(32),
@@ -68,6 +71,7 @@ export async function coinRoutes(app: FastifyInstance) {
         }
     });
 
+    // Mint Coin endpoint
     app.post("/v1/coins/mint", async (req, reply) => {
         const Body = z.object({
             coinId: z.string(),
@@ -81,11 +85,13 @@ export async function coinRoutes(app: FastifyInstance) {
         if (!parsed.success) {
             return reply.status(400).send({ error: "Invalid body", details: parsed.error.flatten() });
         }
-
+        
+        // Call the mintNow service function
         const res = await mintNow(parsed.data);
         return reply.status(200).send(res);
     });
 
+    // Transfer Coin Ownership endpoint
     app.post("/v1/coins/transfer-ownership", async (req, reply) => {
         const Body = z.object({
             coinId: z.string(),
@@ -97,6 +103,7 @@ export async function coinRoutes(app: FastifyInstance) {
             return reply.status(400).send({ error: "Invalid body", details: parsed.error.flatten() });
         }
 
+        // Extract coinId and newMintAuthority from the parsed data
         const { coinId, newMintAuthority } = parsed.data;
 
         try {
@@ -106,18 +113,26 @@ export async function coinRoutes(app: FastifyInstance) {
                 return reply.status(404).send({ error: "Coin not found" });
             }
 
+            // Check if the current mint authority is the platform's public key
             const platformPK = getPlatformPublicKey().toBase58();
 
             if (coin.authorities.mint && coin.authorities.mint !== platformPK) {
                 return reply.status(400).send({ error: "Cannot transfer ownership of a coin with a custom mint authority" });
             }
 
+            // Create PublicKey instance for the mint address
             const mint = new PublicKey(coin.mintAddress!);
-            const txSignature : {mintAuthority?: string; freezeAuthority?: string} = {};
 
+            // Prepare transaction signatures object
+            const txSignature : {mintAuthority?: string; freezeAuthority?: string} = {};
+            
+            // If newFreezeAuthority is provided, set the freeze authority
             if (newMintAuthority){
+
+                // Create PublicKey instance for the new mint authority
                 const newMintAuthPK = new PublicKey(newMintAuthority);
 
+                // Set the new mint authority on-chain
                 const sig = await setMintAuthority({
                     mint,
                     newAuthority: newMintAuthPK,
@@ -127,6 +142,7 @@ export async function coinRoutes(app: FastifyInstance) {
                 txSignature["mintAuthority"] = sig;
             }
 
+            // Update the coin document in the database
             await Coin.findByIdAndUpdate(coinId, {
                 authorities: {
                     mint: txSignature.mintAuthority,

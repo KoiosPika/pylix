@@ -103,6 +103,7 @@ export default function SettingsPage() {
         setTab(tab)
     }
 
+    // Function to handle saving edited company info
     const handleSavingInfo = async () => {
         if (editCompanyData.oldPassword && editCompanyData.newPassword) {
             const isMatch = await bcrypt.compare(editCompanyData.oldPassword, company?.passwordHash || '');
@@ -214,6 +215,7 @@ export default function SettingsPage() {
                             </div>
                             <Button className={`mt-[35px] mb-4 h-[70px] w-[250px] text-[30px] bg-[#4223A4] font-bold`} onClick={handleSavingInfo}>Save Info</Button></>}
                 </div>}
+                {/* When the user clicks on the “coin settings” tab on the Settings page, the website shall display settings/coin settings page. */}
             {tab === "coin" &&
                 // The Entire Table
                 <div className={`w-398 rounded-sm items-center overflow-hidden border-x-2 border-gray-300 ${rubikFont.className}`}>
@@ -239,6 +241,7 @@ export default function SettingsPage() {
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.name}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.symbol}</td>
                                             <td className="w-100 flex flex-row justify-center items-center border-gray-300 font-bold text-[32px]">{coin?.currentSupply}</td>
+                                            {/* When the user clicks on the “Transfer Ownership” button on the Settings page, the website shall allow the user to transfer coin ownership. */}
                                             {(coin && coin.authorities.mint == mintingAddress) && <td className="w-100 h-35 flex flex-row justify-center items-center border-gray-300">
                                                 <TransferOwnershipDialog coinId={coin._id} />
                                             </td>}
