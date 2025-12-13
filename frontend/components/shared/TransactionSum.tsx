@@ -25,7 +25,7 @@ function formatDate(d: Date) {
     const month = d.toLocaleString("en-US", { month: "short" });
     const day = d.getDate();
     const year = d.getFullYear();
-    
+
     const suffix = (day: number) => {
         if (day >= 11 && day <= 13) {
             return "th";
@@ -43,7 +43,7 @@ function formatDate(d: Date) {
     return `${month} ${day}${suffix(day)}, ${year}`;
 }
 
-const TransactionSum: React.FC<TransactionProps> = ({tx, trigger} : TransactionProps) => {
+const TransactionSum: React.FC<TransactionProps> = ({ tx, trigger }: TransactionProps) => {
     return (
         <Dialog>
             <DialogTrigger asChild>

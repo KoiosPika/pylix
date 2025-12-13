@@ -3,12 +3,14 @@
 import { connectToDatabase } from "@/lib/database";
 import Company from "@/lib/database/models/company.model";
 
+// Function to get a company by its email
 export const getCompanyByEmail = async (email: string) => {
     await connectToDatabase();
     const company = await Company.findOne({ email }).lean();
     return JSON.parse(JSON.stringify(company));
 }
 
+// Function to update a company's password
 export const updateCompanyPassword = async (email: string, newPasswordHash: string) => {
     await connectToDatabase();
     const company = await Company.findOneAndUpdate(
@@ -19,6 +21,7 @@ export const updateCompanyPassword = async (email: string, newPasswordHash: stri
     return JSON.parse(JSON.stringify(company));
 }
 
+// Function to update company details
 export const updateCompanyDetails = async (email: string, updatedData: { name?: string; email?: string; password?: string; logo?: string }) => {
     await connectToDatabase();
     const company = await Company.findOneAndUpdate(

@@ -14,6 +14,7 @@ if (!cached) {
     cached = (global as any).mongoose = { conn: null, promise: null };
 }
 
+// Function to connect to the MongoDB database
 export const connectToDatabase = async (): Promise<Connection> => {
     if (cached.conn) return cached.conn;
 

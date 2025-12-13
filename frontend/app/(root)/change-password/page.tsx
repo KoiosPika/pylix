@@ -22,12 +22,13 @@ const Page = () => {
     const [creds, setCreds] = useState({ password: "", confirmPassword: "" });
     const [loading, setLoading] = useState(false);
 
-
+    // Function to handle input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setCreds((prev) => ({ ...prev, [name]: value }));
     };
 
+    // Function to handle password change
     const handleChangePassword = async () => {
         setLoading(true);
         if (creds.password !== creds.confirmPassword) {

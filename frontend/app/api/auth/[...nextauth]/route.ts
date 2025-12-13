@@ -4,6 +4,8 @@ import bcrypt from 'bcryptjs';
 import Company from '@/lib/database/models/company.model';
 import { connectToDatabase } from '@/lib/database';
 
+
+// Configure NextAuth options
 const authOptions: NextAuthOptions = {
     providers: [
         CredentialsProvider({

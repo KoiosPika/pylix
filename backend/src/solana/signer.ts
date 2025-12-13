@@ -5,6 +5,7 @@ import { getConnection } from "./client";
 
 let cachedKeypair: Keypair | null = null;
 
+// Parses a secret key from either a base58 string or a JSON array string
 function parseSecret(secret: string): Uint8Array {
     const trimmed = secret.trim();
     if (trimmed.startsWith("[")) {
@@ -14,6 +15,7 @@ function parseSecret(secret: string): Uint8Array {
     return bs58.decode(trimmed);
 }
 
+// Singleton pattern to get or create the platform Keypair
 export function getPlatformKeypair(): Keypair {
     if (cachedKeypair) return cachedKeypair;
     if (!env.PLATFORM_SIGNER_SECRET) {
@@ -24,11 +26,12 @@ export function getPlatformKeypair(): Keypair {
     return cachedKeypair;
 }
 
+// Get the public key of the platform Keypair
 export function getPlatformPublicKey(): PublicKey {
     return getPlatformKeypair().publicKey;
 }
 
-
+// Airdrop SOL to the platform account if its balance is below the specified minimum
 export async function airdropIfNeeded(minSolBalance = 0.5) {
     const conn = getConnection();
     const kp = getPlatformKeypair();

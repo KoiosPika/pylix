@@ -25,6 +25,7 @@ const Page = () => {
         setCreds((prev) => ({ ...prev, [name]: value }));
     };
 
+    // Function to handle sign in
     const handleSignIn = async () => {
         setLoading(true);
         const res = await signIn('credentials', {

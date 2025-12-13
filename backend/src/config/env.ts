@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+
+// Define the schema for environment variables
 const EnvSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().default(4000),
@@ -11,6 +13,7 @@ const EnvSchema = z.object({
   PLATFORM_SIGNER_SECRET: z.string().min(1, "PLATFORM_SIGNER_SECRET is required"),
 });
 
+// Parse and validate the environment variables
 const parsed = EnvSchema.safeParse(process.env);
 if (!parsed.success) {
   console.error("Invalid environment variables", parsed.error);

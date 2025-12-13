@@ -106,6 +106,7 @@ const CoinDialog = ({ coin }: CoinDialogProps) => {
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
+                        {/* When the user clicks the “Increase Token Supply” button, the website shall allow the user to increase token supply. */}
                         <div className="h-20 w-full flex justify-center items-center gap-5">
                             {coin.authorities.mint == address && <div className={`h-15 w-full flex justify-center items-center ${rubikFont.className}`}>
                                 <Link href={`/increase-supply?query=${coin._id}`} className="h-15 w-70 text-[25px] bg-blue-600 text-white font-bold cursor-pointer flex justify-center items-center rounded-md">Increase Supply</Link>

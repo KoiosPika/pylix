@@ -36,6 +36,7 @@ const RotateKeyDialog = () => {
         }
     }, [session.status, session.data?.user?.email]);
 
+    // Function to handle API key rotation
     const handleRotateKey = async () => {
         const payload = {
             companyId: company?._id

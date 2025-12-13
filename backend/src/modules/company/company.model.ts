@@ -1,5 +1,6 @@
 import { Schema, Document, Model, models, model } from "mongoose";
 
+// Define the ICoin interface
 export interface ICompany extends Document {
   _id: string;
   name: string;
@@ -13,6 +14,7 @@ export interface ICompany extends Document {
   updatedAt: Date;
 }
 
+// Define the Company schema
 const CompanySchema = new Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, index: true },

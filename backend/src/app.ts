@@ -5,8 +5,7 @@ import { env } from "./config/env";
 import { registerRoutes } from "./routes";
 import { connectMongo, mongoReady } from "./db/mongo";
 
-// use connectMongo
-
+// Build and configure the Fastify application
 export function buildApp() {
   const app = Fastify({
     logger: {
@@ -18,6 +17,7 @@ export function buildApp() {
     },
   });
 
+  // Register CORS and rate limiting plugins
   app.register(cors, {
     origin: true,
     credentials: true,
@@ -30,11 +30,13 @@ export function buildApp() {
     mongo: mongoReady(),
   }));
 
+  // Connect to MongoDB
   connectMongo(env.MONGODB_URI);
 
-
+  // Register application routes
   app.register(registerRoutes);
 
+  // Global error handler
   app.setErrorHandler((err, _req, reply) => {
     app.log.error({ err }, "Unhandled error");
     reply.status(500).send({ error: "Internal Server Error" });

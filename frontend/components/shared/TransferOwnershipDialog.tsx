@@ -22,7 +22,8 @@ const TransferOwnershipDialog = ({coinId} : {coinId: string}) => {
     });
 
     const isFormValid = WalletAddresses.newWalletAddress.length === 44 && WalletAddresses.confirmWalletAddress.length === 44;
-
+    
+    // Function to handle ownership transfer
     const handleTransferOwnership = async () => {
         if (!isFormValid) {
             alert("Please enter valid wallet addresses.");
@@ -64,6 +65,7 @@ const TransferOwnershipDialog = ({coinId} : {coinId: string}) => {
         setLoading(false);
     }
 
+    // Function to get burner address
     const getBurnerAddress = async () => {
         const res = await fetch('http://localhost:4000/v1/solana/get-burner-address', {
             method: "POST",

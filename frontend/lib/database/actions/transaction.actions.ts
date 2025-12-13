@@ -9,6 +9,7 @@ const populateTransaction = (query: any) => {
         .populate({ path: 'CoinId', model: Coin, select: '_id symbol name' })
 }
 
+// Function to create a new transaction document in the database
 export async function createTransaction(transactionData: ITransaction) {
     await connectToDatabase();
 
@@ -17,6 +18,7 @@ export async function createTransaction(transactionData: ITransaction) {
     return;
 }
 
+// Function to get all transactions for a specific company
 export async function getCompanyTransactions(companyId: string) {
     await connectToDatabase();
 
@@ -25,6 +27,7 @@ export async function getCompanyTransactions(companyId: string) {
     return JSON.parse(JSON.stringify(transactions));
 }
 
+// Function to create a dummy transaction for testing
 export async function createDummyTransaction() {
     await connectToDatabase();
 
@@ -39,14 +42,12 @@ export async function createDummyTransaction() {
         return;
     }
 
-    // random number between 10 and Number(coin?.initialSupply) * 0.01
     const transactionAmount = Math.floor(Math.random() * (Number(coin?.initialSupply) * 0.01 - 10 + 1)) + 10;
 
     coin.currentSupply = (Number(coin.currentSupply) + transactionAmount).toString();
     coin.initialSupply = (Number(coin.initialSupply) - transactionAmount).toString();
     await coin.save();
 
-    // combination of random letters and numbers of length 44
     const DummyWalletAddress = Array(44).fill(0).map(() => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         return chars.charAt(Math.floor(Math.random() * chars.length));
@@ -65,6 +66,7 @@ export async function createDummyTransaction() {
     return;
 }
 
+// Function to get transactions for the last 7 days for a specific company
 export async function getTransactionsLastWeek(companyId: string) {
     await connectToDatabase();
 
@@ -80,7 +82,6 @@ export async function getTransactionsLastWeek(companyId: string) {
 
     const MS_IN_DAY = 24 * 60 * 60 * 1000;
 
-    // [{ 1: [{CoinID: "", count: 1}, {CoinID: "", count: 2}], 2: [...], ..., 7: [...] }]
     const buckets: any = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
 
     transactions.forEach((tx: any) => {
@@ -99,23 +100,11 @@ export async function getTransactionsLastWeek(companyId: string) {
             // Increment the count
             buckets[key][existingCoinIndex].count += Number(tx.amount);
         } else {
-            // Add new entry
             buckets[key].push({ CoinId: tx.CoinId, count: Number(tx.amount) });
         }
 
         console.log(buckets);
     });
 
-    // buckets[1] = oldest; buckets[7] = newest
     return JSON.parse(JSON.stringify(buckets));
-
 }
-
-// CompanyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
-//     CoinId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Coin" },
-//     userWallet: { type: String, required: true, index: true },
-//     amount: { type: String, required: true },
-//     signature: { type: String, required: true },
-//     idempotencyKey: { type: String, required: true, index: true },
-//     createdAt: { type: Date, default: () => new Date() },
-//     updatedAt: { type: Date, default: () => new Date() },

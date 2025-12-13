@@ -3,9 +3,11 @@ import { z } from "zod";
 import { verifyApiKey } from "../../middlewares/apikey";
 import { transferNow, mintNow } from "./transaction.service";
 
+// Transaction Routes
 export async function awardRoutes(app: FastifyInstance) {
   app.addHook("preHandler", verifyApiKey);
 
+  // Transfer Tokens Endpoint
   app.post("/v1/transactions/transfer", async (req, reply) => {
 
     const Body = z.object({

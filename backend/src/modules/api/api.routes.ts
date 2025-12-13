@@ -6,8 +6,8 @@ import { findCompanyByApiKey } from "../company/company.service";
 export async function apiRoutes(app: FastifyInstance) {
     app.addHook("preHandler", verifyUserApiKey);
 
+    // Create Transaction endpoints
     app.post("/v1/transaction", async (req, reply) => {
-        // Implementation for creating a transaction
         const apiKey = req.headers["x-api-key"];
         const body : any = req.body;
 
@@ -15,6 +15,7 @@ export async function apiRoutes(app: FastifyInstance) {
             return reply.status(401).send({ error: "Missing x-api-key" });
         }
 
+        // Find company by API key
         const company = await findCompanyByApiKey(apiKey);
 
         if (!company) {
@@ -24,6 +25,7 @@ export async function apiRoutes(app: FastifyInstance) {
         const signature = 'DUMMY_SIGNATURE';
         const idempotencyKey = `DUMMY_IDEMPOTENCY_${Date.now()}`
 
+        // Create transaction
         const transaction = await Transaction.create({ 
             CompanyId: company._id,
             CoinId: body.CoinId,
@@ -33,6 +35,7 @@ export async function apiRoutes(app: FastifyInstance) {
             idempotencyKey: idempotencyKey
         });
 
+        // Return transaction details
         return reply.send({
             id: transaction._id,
             userWallet: transaction.userWallet,
@@ -45,38 +48,45 @@ export async function apiRoutes(app: FastifyInstance) {
         });
     });
 
+    // List Transactions endpoint
     app.get("/v1/transaction", async (req, reply) => {
-        // Implementation for listing transactions
         const apiKey = req.headers["x-api-key"];
 
         if (!apiKey || typeof apiKey !== "string") {
             return reply.status(401).send({ error: "Missing x-api-key" });
         }
 
+        // Find company by API key
         const company = await findCompanyByApiKey(apiKey);
 
         if (!company) {
             return reply.status(401).send({ error: "Invalid API key" });
         }
 
+        // List transactions for the company
         const transactions = await Transaction.find({ CompanyId: company._id });
-
+        
+        // Return transactions
         return reply.send(transactions);
     });
 
+    // Get Transaction by ID endpoint
     app.get("/v1/transaction/:id", async (req, reply) => {
-        // Implementation for retrieving a specific transaction
         const { id } = req.params as { id: string };
         const apiKey = req.headers["x-api-key"];
 
         if (!apiKey || typeof apiKey !== "string") {
             return reply.status(401).send({ error: "Missing x-api-key" });
         }
+
+        // Find company by API key
         const company = await findCompanyByApiKey(apiKey);
 
         if (!company) {
             return reply.status(401).send({ error: "Invalid API key" });
         }
+
+        // Find transaction by ID and company
         const transaction = await Transaction.findOne({ _id: id, CompanyId: company._id });
 
         if (!transaction) {

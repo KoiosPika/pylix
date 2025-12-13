@@ -16,7 +16,7 @@ const page = () => {
             <div className="h-320 w-700 bg-[#ffffff] rounded-[25px] flex flex-row" style={{ borderWidth: 2, boxShadow: '0px 8px 10px -4px grey' }}>
                 {/* the left part of the white box */}
                 <div className="h-full w-116 flex flex-col border-r-2 border-gray-300">
-                    {/* the backward arrow */}
+                    {/* When the user clicks the “Backwards arrow” on the top-left corner of the Documentation page, the website shall allow the user to navigate back to the Dashboard page. */}
                     <BackButton />
                     {/* the logo and app name part */}
                     <div className="h-40 w-full flex justify-center items-center flex-row gap-6">

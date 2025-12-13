@@ -8,9 +8,11 @@ import { verifyApiKey } from "../../middlewares/apikey";
 import { getConnection } from "../../solana/client";
 import bs58 from "bs58";
 
+// Solana Routes
 export async function solanaRoutes(app: FastifyInstance) {
     app.addHook("preHandler", verifyApiKey);
 
+    // Get Burner Address Endpoint
     app.post("/v1/solana/get-burner-address", async (req, reply) => {
         try {
             const burner = Keypair.generate();
@@ -26,6 +28,7 @@ export async function solanaRoutes(app: FastifyInstance) {
         }
     });
 
+    // Mint Tokens Endpoint
     app.post("/v1/solana/mints", async (req, reply) => {
         const Body = z.object({
             decimals: z.number().int().min(0).max(9).default(9),
@@ -59,10 +62,13 @@ export async function solanaRoutes(app: FastifyInstance) {
             const amount = BigInt(parsed.data.amount);
             const sigMint = await mintTo({ mint, destination: ata, amount });
 
+            // 5) Fetch mint info
             const conn = getConnection();
 
+            // Get mint info from spl-token
             const mintInfo = await splGetMint(conn, mint, "confirmed");
 
+            // construct response
             const resp = {
                 mint: mint.toBase58(),
                 ata: ata.toBase58(),

@@ -8,6 +8,7 @@ declare module "fastify" {
     }
 }
 
+// Middleware to verify API key from headers
 export async function verifyApiKey(req: FastifyRequest, reply: FastifyReply) {
 
     const adminSecret = req.headers["x-admin-secret"];
@@ -39,7 +40,7 @@ export async function verifyApiKey(req: FastifyRequest, reply: FastifyReply) {
 
 }
 
-
+// Middleware to verify user API key from headers (without origin check)
 export async function verifyUserApiKey(req: FastifyRequest, reply: FastifyReply) {
 
     const rawKey = req.headers["x-api-key"];

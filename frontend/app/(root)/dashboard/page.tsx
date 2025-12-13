@@ -82,10 +82,12 @@ const Page = () => {
     soundElement.play().catch(() => { });
   }
 
+  // Function to create a dummy transaction
   const createTransaction = async () => {
     await createDummyTransaction()
   }
 
+  // Function to handle new coin creation
   const handleNewCoinCreated = () => {
     if (!company?._id) return
 
@@ -119,6 +121,7 @@ const Page = () => {
               </div>
               <p className={"text-[40px] font-bold text-black"}>{company?.name}</p>
               <p className="text-[20px] font-normal text-black">{company?.email}</p>
+              {/* When the user clicks the “Logout” button on the Dashboard page, The website shall allow the user to logout. */}
               <p className="text-[18px] border-2 border-gray-400 py-1 px-3 rounded-md font-normal text-black cursor-pointer" onClick={handleSignOut}>Log Out</p>
               <SessionChecker />
             </div>
@@ -139,7 +142,7 @@ const Page = () => {
                 <p className="text-[40px] font-bold text-black">Hello, {company?.name}</p>
                 <p className="text-[17px] font-normal text-black">Today is {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
               </div>
-              {/* the left part where the search bar is */}
+              {/* When the user clicks the “Create New Coins” button, the website shall allow the user to create new coins. */}
               <div className="h-30 w-126 ml-auto flex justify-center items-center flex-row gap-7 px-10">
                 <CreateCoinDialog onCoinCreated={handleNewCoinCreated} />
               </div>

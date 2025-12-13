@@ -18,6 +18,7 @@ type MintResponse = {
     authorities: { mint: string; freeze: string; };
 }
 
+// Function to create a new coin document in the database
 export async function createNewCoin(newCoinData: MintResponse) {
     await connectToDatabase();
 
@@ -40,6 +41,7 @@ export async function createNewCoin(newCoinData: MintResponse) {
     return;
 }
 
+// Function to get all coins for a specific company
 export async function getCoinsByCompanyId(companyId: string) {
     await connectToDatabase();
 
@@ -48,6 +50,7 @@ export async function getCoinsByCompanyId(companyId: string) {
     return JSON.parse(JSON.stringify(coins));
 }
 
+// Function to get a coin by its ID
 export async function getCoinById(coinId: string) {
     await connectToDatabase();
 
@@ -56,6 +59,8 @@ export async function getCoinById(coinId: string) {
     return JSON.parse(JSON.stringify(coin));
 }
 
+
+// Function to get recipient address from environment variable
 export async function getRecipientAddress() {
     const recipientAddress = process.env.RECIPIENT_ADDRESS;
     if (!recipientAddress) {
@@ -66,6 +71,7 @@ export async function getRecipientAddress() {
     return JSON.parse(JSON.stringify(recipient));
 }
 
+// Function to get minting authority address from environment variable
 export async function getMintingAuthorityAddress() {
     const mintingAddress = process.env.MINTING_AUTHORITY;
     if (!mintingAddress) {
@@ -76,10 +82,9 @@ export async function getMintingAuthorityAddress() {
     return JSON.parse(JSON.stringify(minting));
 }
 
+// Function to get sparkline data for a coin since the start of the current day
 export async function getSparklineData({coinId, availableData}: {coinId: string, availableData?: string[] | null}) {
     await connectToDatabase();
-
-    // since the new day started
 
     const tz = 'America/Los_Angeles';
     const now = new Date();

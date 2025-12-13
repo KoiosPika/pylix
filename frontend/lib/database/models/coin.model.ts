@@ -1,5 +1,6 @@
 import { Schema, models, model, Document, Model } from "mongoose";
 
+// Define the ICoin interface
 export interface ICoin extends Document {
   _id: string;
   companyId: string;
@@ -24,7 +25,7 @@ export interface ICoin extends Document {
   updatedAt: Date;
 }
 
-
+// Define the Coin schema
 const CoinSchema = new Schema({
   companyId: { type: Schema.Types.ObjectId, required: true, index: true, ref: "Company" },
 
