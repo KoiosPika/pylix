@@ -1,120 +1,139 @@
-# 🧠 Monopoly AI Game
+# 🪙 Pylix — Cryptocurrency Management Platform for Game Developers
 
-An AI-powered Monopoly game designed to explore intelligent decision-making in uncertain environments. This project simulates Monopoly gameplay between a human player and a strategic AI agent, using a combination of algorithms to mimic complex reasoning under risk and randomness.
+Pylix is a web platform that helps **game companies launch and manage fixed-supply coins** for their games and **integrate token rewards** into gameplay through secure API calls.
 
-## 🌟 Objective
-
-To build an AI agent capable of making strategic and adaptable decisions in the game of Monopoly — a game combining chance (dice rolls, cards) and decision-making (buying properties, managing resources, escaping jail). Our AI is designed to play competitively against human players using modern AI techniques.
-
-## 📌 Problem Overview
-
-Creating an AI for Monopoly is uniquely challenging due to the blend of strategy and luck. Unlike purely deterministic games, Monopoly requires the AI to adapt to unpredictable events while planning long-term. We aim to train an agent that reasons in real time, balancing immediate outcomes and future possibilities, outperforming rule-based systems.
-
-## 🧠 AI Algorithms Used
-
-Each type of decision the AI makes is supported by a different algorithm:
-- **Monte Carlo Tree Search (MCTS)**: For jail decisions.
-- **Temporal Difference Learning (TD-Learning)**: For managing finances (rent vs mortgage).
-- **Upper Confidence Bound (UCB1)**: For deciding whether to purchase properties.
-- **Expectimax**: For rolling dice and house-building strategies.
-
-These algorithms work together to simulate strategic human-like behavior.
-
-## ⚙️ Software Architecture
-
-The system is split into:
-- A **frontend** (Next.js with TypeScript) that renders the Monopoly board and manages interaction.
-- A **backend** (FastAPI in Python) that houses the decision-making logic and algorithms.
-
-The game communicates through API requests:  
-`Frontend → API → AI Engine → Response`
-
-## 📊 Evaluation Results
-
-Over **20 simulated games (50 turns each)**:
-- **AI Wins**: 13  
-- **Player Wins**: 7  
-- **Average Score (AI)**: 934.65  
-- **Average Score (Player)**: 665.33  
-
-AI performance was measured using a custom score formula that considered:
-- Change in Balance
-- Change in Properties Owned
-- Change in Houses Owned
-
-Weights:  
-`w₁ = 0.5`, `w₂ = 180`, `w₃ = 220`
-
-### Win Types:
-- **Dominant Wins**: 7  
-- **Clear Wins**: 3  
-- **Narrow Wins**: 3  
-- **Losses**: 7 (including 2 dominant)
-
-## 🛠️ Future Enhancements
-
-- Auction and property trading support  
-- Full board with all mechanics  
-- Reinforcement Learning for dynamic strategy  
-- Persistent player profiles and stats tracking
+Example: A company creates a coin, manages it from the Pylix dashboard, and rewards players automatically when they complete in-game tasks.
 
 ---
 
-## 🚀 How to Run the Project
+## 🌟 What Pylix Solves
 
-### 🔄 Clone the Repository
+Traditional in-game rewards usually have no value outside the game. Pylix enables developers to create blockchain-based tokens and distribute them as rewards, without requiring game teams to handle low-level blockchain operations directly.
 
-```bash
-git clone https://github.com/KoiosPika/monopoly-ai.git
-cd monopoly-ai
-```
+Pylix acts as middleware:
+**Game Server → Pylix API (API Key) → Blockchain Ops → Transaction/Response**
 
 ---
 
-### 🧠 Start the Backend
+## ✅ Key Features
 
-1. Navigate to the backend folder:
-   ```bash
-   cd backend
-   ```
-2. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-3. Activate the virtual environment:
-   - On Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
-   - On macOS/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Run the FastAPI server:
-   ```bash
-   uvicorn main:app --reload
-   ```
+### Platform Dashboard (Frontend)
+- Create new fixed-supply coins (name, symbol, initial supply)
+- View coin details (supply, coin ID, etc.)
+- View transaction history and transaction details
+- Analytics (charts + performance insights)
+- Documentation section (Endpoints + Transactions examples)
+- API Key rotation
+- Settings (account settings + coin settings)
+- Transfer coin ownership / authority management
+
+### Backend Services
+- Validates requests and authenticates via API keys / OAuth2
+- Connects to Solana RPC and builds blockchain transactions
+- Uses internal components (Mint Creator, ATA Ensurer, Minting) and a platform signer
+- Persists companies, coins, and transaction records in MongoDB
 
 ---
 
-### 🎮 Start the Frontend
+## 🧱 Tech Stack
 
-1. Navigate to the frontend folder:
-   ```bash
-   cd frontend
-   ```
-2. Install Node dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser and visit: [http://localhost:3000](http://localhost:3000)
+- Frontend: **Next.js**, **TypeScript**, **Tailwind CSS**
+- Backend: **Fastify** (TypeScript)
+- Database: **MongoDB**
+- Auth: **OAuth2**
+- Blockchain: **Solana** (solana/web3.js, spl-token)
+- UI/Other: chart.js, radix-ui, bcryptjs, mongoose (and others in package.json)
 
 ---
+
+## 📁 Project Structure
+
+~~~text
+.
+├── frontend/   # Next.js dashboard UI
+├── backend/    # Fastify API + Solana minting/transactions + MongoDB
+└── demo/       # Demo project for testing
+~~~
+
+---
+
+## 🚀 How to Run
+
+You will run **backend** and **frontend** in **two separate terminals**.
+
+### 1) Start Backend
+
+#### macOS / Linux
+~~~bash
+cd backend
+npm install
+npm run dev
+~~~
+
+#### Windows (PowerShell / CMD)
+~~~bat
+cd backend
+npm install
+npm run dev
+~~~
+
+---
+
+### 2) Start Frontend (new terminal)
+
+#### macOS / Linux
+~~~bash
+cd frontend
+npm install
+npm run dev
+~~~
+
+#### Windows (PowerShell / CMD)
+~~~bat
+cd frontend
+npm install
+npm run dev
+~~~
+
+---
+
+## 🔑 API Integration (Game Reward Flow)
+
+High-level flow for rewarding a player:
+
+1. Game developer logs into Pylix and creates a coin
+2. Developer uses the Documentation page to find:
+   - Required endpoints
+   - Example transaction request formats
+3. Game backend sends an authenticated request (API Key) to trigger a reward/transfer
+4. Pylix validates:
+   - Wallet address correctness
+   - Token availability / supply constraints
+5. If valid, the transaction is processed and recorded
+
+---
+
+## 🧪 Testing & Integration
+
+To test locally:
+- Open the project in VS Code
+- Run the frontend with **npm install** then **npm run dev**
+- Run the backend with **npm install** then **npm run dev**
+- Use the platform UI to create coins, view analytics, and inspect transactions
+
+---
+
+## ⚠️ Current Limitations / Notes
+
+- Due to regulatory requirements, Pylix is currently focused on minting/managing coins within the platform environment, and external wallet transfers may be limited depending on your deployment/compliance mode.
+- Planned enhancements include importing existing coins, adding payment processing (e.g., Stripe) for supply increases, and supporting broader transfer/liquidation capabilities.
+
+---
+
+## 🛣️ Future Enhancements
+
+- Import existing/owned coins into the platform
+- Payment processor integration for increasing supply (e.g., Stripe)
+- Expanded support for compliant transfers to external wallets
+- Advanced analytics + multi-chain support (future phase)
+`;
