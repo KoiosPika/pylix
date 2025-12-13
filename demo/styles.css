@@ -41,7 +41,6 @@ h1 {
     text-align: center;
 }
 
-/* Thicker borders between 2x3 blocks */
 #sudoku-grid tr:nth-child(2n) td {
     border-bottom: 2px solid #111827;
 }

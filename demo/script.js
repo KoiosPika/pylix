@@ -14,22 +14,20 @@ const solutionGrid = [
 
 // Puzzle (0 = empty)
 const puzzleGrid = [
-  [1, 0, 0, 4, 0, 6],
-  [0, 5, 6, 0, 2, 0],
-  [2, 0, 4, 0, 6, 1],
-  [5, 6, 0, 2, 0, 4],
-  [0, 4, 5, 6, 0, 2],
+  [1, 2, 3, 4, 5, 6],
+  [4, 5, 6, 1, 2, 3],
+  [2, 3, 4, 5, 6, 1],
+  [5, 6, 1, 2, 3, 4],
+  [3, 4, 5, 6, 1, 2],
   [6, 1, 0, 0, 4, 0],
 ];
 
-let cellInputs = []; // 2D array of <input> elements
-let puzzleSolved = false; // track whether Sudoku is solved
+let cellInputs = [];
+let puzzleSolved = false;
 
-// ---- CONFIG FOR API CALL ----
-const API_BASE_URL = "http://localhost:4000/v1/transaction";  // adjust if backend is on a different origin
-const API_KEY = "pylix_f6bb72aad4c3470587e0dde850120baf";     // <-- put your x-api-key here
-const COIN_ID = "693279cdcc0dd700e42a6e0d";     // <-- put your CoinId here
-// ------------------------------
+const API_BASE_URL = "http://localhost:4000/v1/transaction";
+const API_KEY = "pylix_f6bb72aad4c3470587e0dde850120baf";
+const COIN_ID = "693279cdcc0dd700e42a6e0d";
 
 document.addEventListener("DOMContentLoaded", () => {
   const gridElement = document.getElementById("sudoku-grid");
@@ -37,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const clearBtn = document.getElementById("clear-btn");
   const resetBtn = document.getElementById("reset-btn");
 
-  const rewardBtn = document.getElementById("reward-btn"); // NEW
+  const rewardBtn = document.getElementById("reward-btn");
 
   renderGrid(gridElement);
 
@@ -89,11 +87,11 @@ function handleInput(e) {
   const input = e.target;
   const val = input.value.trim();
 
-  // Only allow digits 1–6
+  // Number must be 1-6
   if (!/^[1-6]$/.test(val)) {
     input.value = "";
   }
-  // Remove previous feedback color if user is editing
+
   input.classList.remove("correct", "incorrect");
   showMessage("");
 }
@@ -108,7 +106,6 @@ function handleCheck() {
     for (let c = 0; c < SIZE; c++) {
       const input = cellInputs[r][c];
 
-      // Skip fixed cells; they are always correct
       if (input.classList.contains("fixed")) continue;
 
       const val = input.value.trim();
@@ -183,7 +180,6 @@ function showMessage(text, type = "") {
   const msg = document.getElementById("message");
   msg.textContent = text;
 
-  // Simple color feedback
   if (type === "success") {
     msg.style.color = "#16a34a";
   } else if (type === "error") {
@@ -195,19 +191,15 @@ function showMessage(text, type = "") {
   }
 }
 
-/**
- * NEW: Send transaction to backend
- */
+// send API request to create transaction
 async function handleReward() {
   const walletInput = document.getElementById("wallet-input");
   const amountInput = document.getElementById("amount-input");
   const txMessage = document.getElementById("tx-message");
 
-  // Clear old message
   txMessage.textContent = "";
   txMessage.style.color = "#111827";
 
-  // Optional: require puzzle to be solved first
   if (!puzzleSolved) {
     txMessage.textContent = "Please solve the Sudoku and click Check before claiming a reward.";
     txMessage.style.color = "#ca8a04";

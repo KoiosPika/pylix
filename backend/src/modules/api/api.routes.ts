@@ -65,6 +65,7 @@ export async function apiRoutes(app: FastifyInstance) {
     });
 
     app.get("/v1/transaction/:id", async (req, reply) => {
+        // Implementation for retrieving a specific transaction
         const { id } = req.params as { id: string };
         const apiKey = req.headers["x-api-key"];
 

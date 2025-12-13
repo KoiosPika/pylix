@@ -44,7 +44,7 @@ export async function solanaRoutes(app: FastifyInstance) {
         }
 
         try {
-
+            // 1) Airdrop if needed
             await airdropIfNeeded();
 
             // 2) Create mint

@@ -4,7 +4,6 @@ import { verifyApiKey } from "../../middlewares/apikey";
 import Coin from "./coin.model";
 import { Types } from "mongoose";
 import { mintNow } from "../transaction/transaction.service";
-import ca from "zod/v4/locales/ca.js";
 import { getPlatformPublicKey } from "../../solana/signer";
 import { PublicKey } from "@solana/web3.js";
 import { setMintAuthority } from "../../solana/token";
