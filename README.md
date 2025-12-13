@@ -95,6 +95,8 @@ npm install
 npm run dev
 ~~~
 
+#### For any keys (API key or dummy wallet addresses), they’re available in /frontend/.env.local.
+
 ---
 
 ## 🔑 API Integration (Game Reward Flow)
